@@ -326,6 +326,24 @@
   .tag.cat { background: var(--accent-soft); color: var(--accent); }
   .tag.tool { background: var(--sage-soft); color: var(--sage); }
   .tag.fav { background: var(--butter-soft); color: var(--butter); }
+  .tag.allergy { background: var(--surface-soft); color: var(--text-muted); font-weight: 500; }
+  .tag.nope { background: var(--accent-soft); color: var(--accent); }
+  .card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .card.is-nope { opacity: 0.6; }
+  .chips-label { font-size: 0.78rem; font-weight: 700; color: var(--text-muted); align-self: center; white-space: nowrap; flex-shrink: 0; }
+  .chip.excl.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .chips.excl-row { margin-top: -4px; }
+  .safety-box {
+    background: var(--accent-soft);
+    color: var(--text);
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-size: 0.83rem;
+    margin-top: 8px;
+  }
+  .allergy-note { font-size: 0.76rem; color: var(--text-muted); margin-top: 6px; }
+  .empty-msg { grid-column: 1/-1; text-align: center; padding: 30px 10px; color: var(--text-muted); font-size: 0.9rem; }
+  body.modal-open { overflow: hidden; }
   .ing-preview {
     font-size: 0.82rem;
     color: var(--text-muted);
@@ -492,6 +510,19 @@
     color: var(--text-muted);
     margin-bottom: 3px;
   }
+  .day-card.today { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft), var(--shadow); }
+  .today-badge { font-size: 0.72rem; font-weight: 700; color: #fff; background: var(--accent); border-radius: 999px; padding: 2px 8px; font-family: "Pretendard", sans-serif; }
+  .shop-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 14px; margin-top: 16px; box-shadow: var(--shadow); }
+  .shop-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px; }
+  .shop-head h3 { margin: 0; font-family: "Jua", "Pretendard", sans-serif; font-size: 1.05rem; }
+  .shop-reset { border: 1px solid var(--border); background: var(--surface-soft); color: var(--text-muted); border-radius: 8px; padding: 4px 10px; font-family: inherit; font-size: 0.78rem; cursor: pointer; }
+  .shop-sub { font-size: 0.78rem; color: var(--text-muted); margin: 0 0 8px; }
+  .shop-list { list-style: none; margin: 0; padding: 0; }
+  .shop-list li { border-top: 1px dashed var(--border); }
+  .shop-list label { display: flex; align-items: center; gap: 10px; padding: 8px 2px; font-size: 0.88rem; cursor: pointer; }
+  .shop-list input { width: 18px; height: 18px; accent-color: var(--sage); flex-shrink: 0; }
+  .shop-list .done span { text-decoration: line-through; color: var(--text-muted); }
+  .shop-count { margin-left: auto; font-size: 0.74rem; color: var(--text-muted); white-space: nowrap; }
   .slot-select {
     width: 100%;
     border: 1px solid var(--border);
@@ -526,7 +557,7 @@
   </div>
 
   <div class="mode-tabs">
-    <button class="mode-btn active" onclick="switchMode('recipes', this)">🍳 쉬운 레시피 (15)</button>
+    <button class="mode-btn active" id="recipesTab" onclick="switchMode('recipes', this)">🍳 쉬운 레시피</button>
     <button class="mode-btn" onclick="switchMode('planner', this)">📅 이번 주 식단표</button>
   </div>
 
@@ -547,50 +578,39 @@
       <button class="chip active" onclick="setFilter('all', this)">전체</button>
       <button class="chip" onclick="setFilter('onebowl', this)">🍚 한그릇·덮밥</button>
       <button class="chip" onclick="setFilter('side', this)">🥦 초간단 반찬</button>
-      <button class="chip" onclick="setFilter('soup', this)">🍲 5분 국·탕</button>
+      <button class="chip" onclick="setFilter('soup', this)">🍲 국·탕</button>
       <button class="chip" onclick="setFilter('micro', this)">⚡ 전자레인지</button>
       <button class="chip" onclick="setFilter('good', this)">😍 잘먹는 메뉴</button>
     </div>
+
+    <div class="chips excl-row" id="excludeChips" aria-label="알레르기 재료 빼고 보기"></div>
 
     <div class="grid" id="recipeGrid"></div>
   </div>
 
   <div id="plannerView" class="planner-wrap">
     <div id="plannerList"></div>
+    <div id="shopList"></div>
   </div>
 </div>
 
 <div class="modal-backdrop" id="modalBackdrop" onclick="closeModal(event)">
-  <div class="modal" onclick="event.stopPropagation()">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle" onclick="event.stopPropagation()">
     <div class="modal-head">
       <div>
         <h2 id="mTitle"></h2>
         <div class="tags" id="mTags" style="margin-top:6px;"></div>
       </div>
-      <button class="close-btn" onclick="closeModal()">✕</button>
+      <button class="close-btn" onclick="closeModal()" aria-label="닫기">✕</button>
     </div>
     <div class="sec-title">준비 재료 (아기 1~2끼 기준)</div>
     <div class="ing-list" id="mIng"></div>
     <div class="sec-title">초간단 만드는 법</div>
     <ol class="steps" id="mSteps"></ol>
     <div class="tip-box" id="mTip"></div>
-    <div id="mSourceBox" style="margin-top:12px;">
-      <a class="src-link" data-recipe-id="todalkim" href="https://www.agihanki.com/recipes/youtube/EaFvTkTzv6o" style="display:none;font-size:0.84rem;font-weight:600;color:var(--accent);text-decoration:none;">🎬 원본 영상 레시피 보기 (지율핑 · 2026.05)</a>
-      <a class="src-link" data-recipe-id="beef_fried" href="https://agimukgogago.tistory.com/119" style="display:none;font-size:0.84rem;font-weight:600;color:var(--accent);text-decoration:none;">🔗 원본 레시피 보기 (육아 블로그 · 2026.10)</a>
-      <a class="src-link" data-recipe-id="shrimp_enoki" href="https://www.youtube.com/watch?v=-jqYG8k8KEs" style="display:none;font-size:0.84rem;font-weight:600;color:var(--accent);text-decoration:none;">🎬 유튜브 영상 보기 (썬이쿡 · 2026.05)</a>
-      <a class="src-link" data-recipe-id="zucchini_risotto" href="https://www.agihanki.com/recipes/youtube/xY1-tRU7Md0" style="display:none;font-size:0.84rem;font-weight:600;color:var(--accent);text-decoration:none;">🎬 원본 영상 레시피 보기 (지율핑 · 2026.06)</a>
-      <a class="src-link" data-recipe-id="pumpkin_risotto" href="https://www.agihanki.com/recipes/youtube/xXUCyeGpKu0" style="display:none;font-size:0.84rem;font-weight:600;color:var(--accent);text-decoration:none;">🎬 원본 영상 레시피 보기 (지율핑 · 2026.02)</a>
-      <a class="src-link" data-recipe-id="micro_zucchini" href="https://www.youtube.com/watch?v=b2lepWhAr6w" style="display:none;font-size:0.84rem;font-weight:600;color:var(--accent);text-decoration:none;">🎬 유튜브 영상 보기 (Mori · 2026.04)</a>
-      <a class="src-link" data-recipe-id="micro_cabbage" href="https://www.agihanki.com/recipes/youtube/i0VJ__kYubI" style="display:none;font-size:0.84rem;font-weight:600;color:var(--accent);text-decoration:none;">🎬 원본 영상 레시피 보기 (사자부인 · 2026.11)</a>
-      <a class="src-link" data-recipe-id="potato_carrot" href="https://wanny.life/139" style="display:none;font-size:0.84rem;font-weight:600;color:var(--accent);text-decoration:none;">🔗 원본 레시피 보기 (아기 아빠 블로그 · 2026.11)</a>
-      <a class="src-link" data-recipe-id="veggie_jeon" href="https://www.10000recipe.com/recipe/7085919" style="display:none;font-size:0.84rem;font-weight:600;color:var(--accent);text-decoration:none;">🔗 원본 레시피 보기 (만개의레시피 하랑맘 · 2026.11)</a>
-      <a class="src-link" data-recipe-id="micro_potato_soup" href="https://www.agihanki.com/recipes/youtube/7ed1wB7T8OQ" style="display:none;font-size:0.84rem;font-weight:600;color:var(--accent);text-decoration:none;">🎬 원본 영상 레시피 보기 (승빈이네 · 2026.11)</a>
-      <a class="src-link" data-recipe-id="tofu_egg_soup" href="https://www.agihanki.com/recipes/youtube/pvLX-_7UbqY" style="display:none;font-size:0.84rem;font-weight:600;color:var(--accent);text-decoration:none;">🎬 원본 영상 레시피 보기 (지율핑 · 2026.01)</a>
-      <a class="src-link" data-recipe-id="pollack_soup" href="https://agimukgogago.tistory.com/191" style="display:none;font-size:0.84rem;font-weight:600;color:var(--accent);text-decoration:none;">🔗 원본 레시피 보기 (16개월 쌍둥이맘 · 2026.11)</a>
-      <a class="src-link" data-recipe-id="micro_beansprout_rice" href="https://www.agihanki.com/recipes/youtube/ate-6Ls7Qgc" style="display:none;font-size:0.84rem;font-weight:600;color:var(--accent);text-decoration:none;">🎬 원본 영상 레시피 보기 (아기한끼 · 2026.09)</a>
-      <a class="src-link" data-recipe-id="pork_donggeurang" href="https://www.agihanki.com/recipes/youtube/IqD-ztG0Yzw" style="display:none;font-size:0.84rem;font-weight:600;color:var(--accent);text-decoration:none;">🎬 원본 영상 레시피 보기 (승빈이네 · 2026.08)</a>
-      <a class="src-link" data-recipe-id="pork_soup_risotto" href="https://www.agihanki.com/recipes/youtube/BivnLTCol3A" style="display:none;font-size:0.84rem;font-weight:600;color:var(--accent);text-decoration:none;">🎬 원본 영상 레시피 보기 (지율핑 · 2026.07)</a>
-    </div>
+    <div class="safety-box" id="mSafety" hidden></div>
+    <div class="allergy-note" id="mAllergy"></div>
+    <div id="mSourceBox" style="margin-top:12px;">    </div>
     <div class="modal-actions" id="mActions"></div>
   </div>
 </div>
@@ -599,6 +619,7 @@
 const RECIPES = [
   {
     id: "todalkim",
+    allergens: ["달걀", "대두", "밀", "소고기"],
     emoji: "🥚",
     title: "소고기 연두부 계란 덮밥",
     cat: "onebowl",
@@ -619,6 +640,7 @@ const RECIPES = [
   },
   {
     id: "beef_fried",
+    allergens: ["우유", "대두", "밀", "소고기"],
     emoji: "🥩",
     title: "소고기 채소 볶음밥",
     cat: "onebowl",
@@ -634,11 +656,12 @@ const RECIPES = [
       "버터 한 조각과 밥을 넣고 센 불에서 빠르게 섞어 볶으면 완성!"
     ],
     tip: "냉동 야채 큐브가 있으면 다질 필요 없이 바로 녹여 볶으면 5분 만에 끝나요.",
-    sourceLabel: "만개의레시피",
-    sourceUrl: "https://www.10000recipe.com/recipe/7031180"
+    sourceLabel: "육아 블로그 (2026.10)",
+    sourceUrl: "https://agimukgogago.tistory.com/119"
   },
   {
     id: "shrimp_enoki",
+    allergens: ["우유", "소고기"],
     emoji: "🥩",
     title: "소고기 애호박 덮밥 (밀프렙)",
     cat: "onebowl",
@@ -658,6 +681,7 @@ const RECIPES = [
   },
   {
     id: "zucchini_risotto",
+    allergens: ["우유", "대두", "밀", "소고기"],
     emoji: "🧀",
     title: "미역 두부 리조또",
     cat: "onebowl",
@@ -665,7 +689,7 @@ const RECIPES = [
     tool: "프라이팬",
     micro: false,
     time: "8분",
-    ingredients: ["불린 미역 15g", "두부 40g", "소고기 큐브 30g", "버터 3g", "육수 1포", "밥 100g", "전분물 1큰술"],
+    ingredients: ["불린 미역 15g", "두부 40g", "소고기 큐브 30g", "버터 3g", "육수 1포", "밥 100g", "전분물 1큰술", "다진 마늘·아기간장 약간", "참기름·참깨 약간"],
     steps: [
       "물에 불린 미역을 잘게 자르고 버터·다진 마늘과 함께 볶아요.",
       "전분물과 밥, 두부, 소고기 큐브를 넣고 골고루 섞어요.",
@@ -677,6 +701,7 @@ const RECIPES = [
   },
   {
     id: "pumpkin_risotto",
+    allergens: ["우유", "대두", "밀"],
     emoji: "🥔",
     title: "전자레인지 애호박 감자 두부밥",
     cat: "onebowl",
@@ -684,7 +709,7 @@ const RECIPES = [
     tool: "전자레인지",
     micro: true,
     time: "5분",
-    ingredients: ["다진 감자 30g", "다진 애호박 25g", "연두부 30g", "아기치즈 1/2장", "밥 100g", "배도라지즙(또는 물) 2큰술"],
+    ingredients: ["다진 감자 30g", "다진 애호박 25g", "연두부 30g", "아기치즈 1/2장", "밥 100g", "배도라지즙(또는 물) 2큰술", "아기간장 약간"],
     steps: [
       "전자레인지 용기에 다진 감자와 배도라지즙(또는 물)을 넣고 전자레인지에 먼저 돌려 익혀요.",
       "밥과 다진 애호박을 추가해 다시 돌린 뒤 아기간장 살짝 섞어요.",
@@ -696,6 +721,7 @@ const RECIPES = [
   },
   {
     id: "micro_zucchini",
+    allergens: ["달걀", "대두", "밀"],
     emoji: "🥦",
     title: "브로콜리 두부전",
     cat: "side",
@@ -703,10 +729,10 @@ const RECIPES = [
     tool: "프라이팬",
     micro: false,
     time: "8분",
-    ingredients: ["두부 1/4모", "데친 브로콜리 약간", "달걀 1개", "부침가루(또는 쌀가루) 1큰술"],
+    ingredients: ["두부 1/4모", "데친 브로콜리 약간", "달걀 1개", "부침가루(또는 쌀가루) 1큰술", "식용유 약간"],
     steps: [
       "두부는 물기를 꼭 짜서 으깨고, 데친 브로콜리는 잘게 다져요.",
-      "달걀과 쌀가루를 넣어 반죽을 만든 뒤 한 입 크기로 팬에 노릇하게 부쳐요."
+      "달걀과 부침가루(또는 쌀가루)를 넣어 반죽을 만든 뒤 기름 두른 팬에 한 입 크기로 노릇하게 부쳐요."
     ],
     tip: "손으로 집어 먹기 좋은 자기주도식 반찬이라 아이들이 정말 잘 먹어요.",
     sourceLabel: "유튜브 Mori (2026.04)",
@@ -714,6 +740,7 @@ const RECIPES = [
   },
   {
     id: "micro_cabbage",
+    allergens: ["달걀"],
     emoji: "🥬",
     title: "전자레인지 4분 양배추계란찜",
     cat: "side",
@@ -733,6 +760,7 @@ const RECIPES = [
   },
   {
     id: "potato_carrot",
+    allergens: ["우유", "소고기"],
     emoji: "🍄",
     title: "소고기 버섯 리조또",
     cat: "onebowl",
@@ -747,11 +775,12 @@ const RECIPES = [
       "아기치즈를 넣고 녹을 때까지 섞은 뒤 한 김 식혀 내면 완성!"
     ],
     tip: "식으면 더 꾸덕해지니 우유를 살짝 넉넉히 잡으면 촉촉하게 먹이기 좋아요.",
-    sourceLabel: "아기 아빠 조리기록 (2026.11)",
+    sourceLabel: "아기 아빠 블로그 (2026.11)",
     sourceUrl: "https://wanny.life/139"
   },
   {
     id: "veggie_jeon",
+    allergens: ["달걀", "게", "밀"],
     emoji: "🥞",
     title: "크래미 애호박전 (5분 반찬)",
     cat: "side",
@@ -765,12 +794,13 @@ const RECIPES = [
       "달걀 1개와 쌀가루 1큰술을 넣고 잘 섞어 반죽을 만들어요.",
       "팬에 아기가 한 손으로 쥐고 먹기 좋은 크기로 노릇하게 구워 내면 끝!"
     ],
-    tip: "밥태기일 때 5분 핑거푸드 반찬으로 딱이에요.",
+    tip: "밥태기일 때 5분 핑거푸드 반찬으로 딱이에요. 다만 크래미는 나트륨이 높은 가공식품이라 가끔만 주시고, 흰살생선이나 새우살로 바꿔도 좋아요.",
     sourceLabel: "만개의레시피 하랑맘 (2026.11)",
     sourceUrl: "https://www.10000recipe.com/recipe/7085919"
   },
   {
     id: "micro_potato_soup",
+    allergens: ["달걀", "대두", "소고기"],
     emoji: "🍲",
     title: "한그릇 사골 순두부계란국",
     cat: "soup",
@@ -778,18 +808,19 @@ const RECIPES = [
     tool: "냄비",
     micro: false,
     time: "7분",
-    ingredients: ["사골곰탕 육수 250ml", "순두부 1/3봉", "달걀 1개", "애호박·당근·양파 약간", "참기름 약간"],
+    ingredients: ["무염 사골육수 250ml", "순두부 1/3봉", "달걀 1개", "애호박·당근·양파 약간", "참기름 약간"],
     steps: [
-      "냄비에 사골곰탕 육수와 잘게 썬 채소를 넣고 끓여요.",
+      "냄비에 무염 사골육수와 잘게 썬 채소를 넣고 끓여요.",
       "풀어둔 달걀물을 넣고 젓지 않고 익힌 뒤 순두부를 떠 넣어요.",
       "밥 위에 얹고 참기름 한 방울 떨어뜨리면 든든한 한 그릇 끝!"
     ],
-    tip: "시판 사골곰탕이 간이 돼 있으면 따로 소금·간장 추가 안 해도 돼요.",
+    tip: "꼭 무염 또는 저염 사골육수를 써 주세요. 일반 시판 사골곰탕은 아기에게 짤 수 있어요. 무염 육수라면 따로 간하지 않아도 감칠맛이 충분해요.",
     sourceLabel: "승빈이네 영상 레시피 (2026.11)",
     sourceUrl: "https://www.agihanki.com/recipes/youtube/7ed1wB7T8OQ"
   },
   {
     id: "tofu_egg_soup",
+    allergens: ["달걀", "대두", "밀"],
     emoji: "🥣",
     title: "아기 양배추 계란 스프",
     cat: "soup",
@@ -809,6 +840,7 @@ const RECIPES = [
   },
   {
     id: "pollack_soup",
+    allergens: ["달걀", "생선"],
     emoji: "🐟",
     title: "무염 황태 계란국",
     cat: "soup",
@@ -823,11 +855,12 @@ const RECIPES = [
       "무가 투명하게 익으면 달걀물을 둘러 부어 익히면 뽀얀 국물 완성!"
     ],
     tip: "황태 잔가시만 꼭 손으로 훑어 제거해 주세요. 감칠맛이 진해서 간 안 해도 맛있어요.",
-    sourceLabel: "이유식을 부탁해",
-    sourceUrl: "https://www.culcat.co.kr/baby/age/15/"
+    sourceLabel: "16개월 쌍둥이맘 블로그 (2026.11)",
+    sourceUrl: "https://agimukgogago.tistory.com/191"
   },
   {
     id: "micro_beansprout_rice",
+    allergens: ["대두", "밀", "소고기"],
     emoji: "🌱",
     title: "전자레인지 소고기 콩나물밥",
     cat: "onebowl",
@@ -847,6 +880,7 @@ const RECIPES = [
   },
   {
     id: "pork_donggeurang",
+    allergens: ["대두", "돼지고기"],
     emoji: "🧆",
     title: "아기 동그랑땡 (소분 냉동)",
     cat: "side",
@@ -866,6 +900,7 @@ const RECIPES = [
   },
   {
     id: "pork_soup_risotto",
+    allergens: ["우유", "돼지고기"],
     emoji: "🥣",
     title: "전자레인지 돼지국밥 리조또",
     cat: "onebowl",
@@ -873,7 +908,7 @@ const RECIPES = [
     tool: "전자레인지",
     micro: true,
     time: "5분",
-    ingredients: ["밥 100g", "돼지고기 다짐육 30g", "버섯 약간", "육수(또는 사골육수) 100ml", "아기치즈 1/2장", "다진 마늘·대파 약간"],
+    ingredients: ["밥 100g", "돼지고기 다짐육 30g", "버섯 약간", "무염 육수(또는 사골육수) 100ml", "아기치즈 1/2장", "다진 마늘·대파·깨 약간"],
     steps: [
       "그릇에 밥을 담고 랩을 씌워 전자레인지에 2분 돌려 따뜻하게 데워요.",
       "잘게 썬 돼지고기와 버섯, 다진 마늘, 육수를 넣고 2분 더 돌려요.",
@@ -902,6 +937,38 @@ const DEFAULT_PLAN = {
 };
 
 let currentFilter = "all";
+
+/* 알레르기 재료 빼고 보기 (이 브라우저에 저장) */
+const ALLERGEN_LIST = ["달걀", "우유", "대두", "밀", "소고기", "돼지고기", "생선", "게"];
+const EXCLUDE_KEY = "meal_exclude";
+function getExcluded() {
+  try {
+    const v = JSON.parse(localStorage.getItem(EXCLUDE_KEY) || "[]");
+    return Array.isArray(v) ? v.filter(a => ALLERGEN_LIST.includes(a)) : [];
+  } catch (e) { return []; }
+}
+function excludedHits(r) {
+  const ex = getExcluded();
+  return (r.allergens || []).filter(a => ex.includes(a));
+}
+function toggleExclude(a) {
+  const ex = getExcluded();
+  const next = ex.includes(a) ? ex.filter(x => x !== a) : ex.concat(a);
+  localStorage.setItem(EXCLUDE_KEY, JSON.stringify(next));
+  renderExcludeChips();
+  renderRecipes();
+  if (document.getElementById("plannerView").classList.contains("active")) renderPlanner();
+}
+function renderExcludeChips() {
+  const ex = getExcluded();
+  document.getElementById("excludeChips").innerHTML =
+    `<span class="chips-label">🚫 빼고 보기</span>` +
+    ALLERGEN_LIST.map(a =>
+      `<button class="chip excl ${ex.includes(a) ? "active" : ""}" aria-pressed="${ex.includes(a)}" onclick="toggleExclude('${a}')">${a}</button>`
+    ).join("");
+}
+
+const REACT_LABEL = { good: "잘 먹어요", soso: "보통이에요", nope: "안 먹어요" };
 
 /* 아기 개월수: 생년월일을 이 브라우저(localStorage)에 저장해 두고 그때그때 계산한다. */
 const BDAY_KEY = "baby_birthdate";
@@ -1041,25 +1108,26 @@ function renderRecipes() {
   const grid = document.getElementById("recipeGrid");
   const filtered = RECIPES.filter(r => {
     const react = getReaction(r.id);
+    if (excludedHits(r).length) return false;
     if (currentFilter === "micro" && !r.micro) return false;
     if (currentFilter === "good" && react !== "good") return false;
     if (["onebowl", "side", "soup"].includes(currentFilter) && r.cat !== currentFilter) return false;
     if (q) {
-      const hay = (r.title + " " + r.ingredients.join(" ") + " " + r.tool + " " + r.time).toLowerCase();
+      const hay = (r.title + " " + r.ingredients.join(" ") + " " + r.tool + " " + r.time + " " + r.catLabel).toLowerCase();
       if (!hay.includes(q)) return false;
     }
     return true;
   });
 
   if (!filtered.length) {
-    grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:30px 10px;color:var(--text-muted);font-size:0.9rem;">조건에 맞는 메뉴가 아직 없어요. 검색어를 지우거나 꼬물에게 새 레시피를 요청해 보세요!</div>`;
+    grid.innerHTML = `<div class="empty-msg">조건에 맞는 메뉴가 아직 없어요. 검색어나 필터, 🚫 빼고 보기 설정을 바꿔 보세요.</div>`;
     return;
   }
 
   grid.innerHTML = filtered.map(r => {
     const react = getReaction(r.id);
     return `
-      <div class="card" onclick="openModal('${r.id}')">
+      <div class="card ${react === "nope" ? "is-nope" : ""}" role="button" tabindex="0" aria-label="${r.title} 레시피 보기" onclick="openModal('${r.id}')" onkeydown="cardKey(event, '${r.id}')">
         <div class="card-top">
           <h3 class="card-title">${r.emoji} ${r.title}</h3>
           <span class="time-badge">⏱ ${r.time}</span>
@@ -1068,14 +1136,16 @@ function renderRecipes() {
           <span class="tag cat">${r.catLabel}</span>
           <span class="tag tool">${r.tool}</span>
           ${react === "good" ? '<span class="tag fav">😍 잘먹음</span>' : ''}
+          ${react === "nope" ? '<span class="tag nope">🙅 안 먹음</span>' : ''}
+          ${(r.allergens || []).map(a => `<span class="tag allergy">${a}</span>`).join("")}
         </div>
         <p class="ing-preview">${r.ingredients.join(" · ")}</p>
         <div class="card-footer">
           <span>탭해서 레시피 보기</span>
           <div class="react-pills">
-            <button class="r-btn ${react === 'good' ? 'on-good' : ''}" onclick="setReaction('${r.id}', 'good', event)">😍</button>
-            <button class="r-btn ${react === 'soso' ? 'on-soso' : ''}" onclick="setReaction('${r.id}', 'soso', event)">😐</button>
-            <button class="r-btn ${react === 'nope' ? 'on-nope' : ''}" onclick="setReaction('${r.id}', 'nope', event)">🙅</button>
+            <button class="r-btn ${react === 'good' ? 'on-good' : ''}" aria-label="잘 먹어요" aria-pressed="${react === 'good'}" onclick="setReaction('${r.id}', 'good', event)" onkeydown="event.stopPropagation()">😍</button>
+            <button class="r-btn ${react === 'soso' ? 'on-soso' : ''}" aria-label="보통이에요" aria-pressed="${react === 'soso'}" onclick="setReaction('${r.id}', 'soso', event)" onkeydown="event.stopPropagation()">😐</button>
+            <button class="r-btn ${react === 'nope' ? 'on-nope' : ''}" aria-label="안 먹어요" aria-pressed="${react === 'nope'}" onclick="setReaction('${r.id}', 'nope', event)" onkeydown="event.stopPropagation()">🙅</button>
           </div>
         </div>
       </div>
@@ -1083,8 +1153,20 @@ function renderRecipes() {
   }).join("");
 }
 
+function cardKey(ev, id) {
+  if (ev.key === "Enter" || ev.key === " ") {
+    ev.preventDefault();
+    openModal(id);
+  }
+}
+
 function pickRandom() {
-  const pool = RECIPES.filter(r => getReaction(r.id) !== "nope");
+  const pool = RECIPES.filter(r => getReaction(r.id) !== "nope" && !excludedHits(r).length);
+  if (!pool.length) {
+    document.getElementById("pickTitle").textContent = "추천할 메뉴가 없어요";
+    document.getElementById("pickDesc").textContent = "🙅 표시나 🚫 빼고 보기를 일부 풀어 주세요.";
+    return;
+  }
   const pick = pool[Math.floor(Math.random() * pool.length)];
   document.getElementById("pickTitle").textContent = `오늘 추천: ${pick.emoji} ${pick.title} (${pick.time})`;
   document.getElementById("pickDesc").textContent = `${pick.tool} · ${pick.ingredients.slice(0,3).join(", ")} 등`;
@@ -1103,40 +1185,98 @@ function openModal(id) {
   document.getElementById("mIng").innerHTML = r.ingredients.map(i => `<span class="ing-item">${i}</span>`).join("");
   document.getElementById("mSteps").innerHTML = r.steps.map(s => `<li>${s}</li>`).join("");
   document.getElementById("mTip").innerHTML = `💡 <strong>${BABY_MONTHS === null ? "아기" : BABY_MONTHS + "개월"} 포인트:</strong> ${r.tip}`;
-  document.querySelectorAll("#mSourceBox .src-link").forEach(el => {
-    el.style.display = (el.getAttribute("data-recipe-id") === id) ? "inline-block" : "none";
-  });
+  const safety = document.getElementById("mSafety");
+  if (r.micro) {
+    safety.innerHTML = "⚠️ <strong>전자레인지 주의:</strong> 부분적으로 뜨거운 곳이 생기기 쉬워요. 골고루 섞고 온도를 꼭 확인한 뒤 주세요.";
+    safety.hidden = false;
+  } else {
+    safety.hidden = true;
+  }
+  document.getElementById("mAllergy").textContent = (r.allergens && r.allergens.length)
+    ? `알레르기 주의: ${r.allergens.join(", ")} · 시판 제품(간장, 육수, 치즈 등)은 포장의 알레르기 표시를 꼭 확인해 주세요. 간장은 저염 아기간장을 권해요.`
+    : "";
+  const srcBox = document.getElementById("mSourceBox");
+  srcBox.innerHTML = "";
+  if (r.sourceUrl) {
+    const isVideo = /youtube\.com|youtu\.be|\/youtube\//.test(r.sourceUrl);
+    const a = document.createElement("a");
+    a.className = "src-link";
+    a.href = r.sourceUrl;
+    a.target = "_blank";
+    a.rel = "noopener";
+    a.style.cssText = "display:inline-block;font-size:0.84rem;font-weight:600;color:var(--accent);text-decoration:none;";
+    a.textContent = `${isVideo ? "🎬 원본 영상 레시피 보기" : "🔗 원본 레시피 보기"}${r.sourceLabel ? " · " + r.sourceLabel : ""}`;
+    srcBox.appendChild(a);
+  }
   document.getElementById("mActions").innerHTML = `
-    <button class="r-btn ${react === 'good' ? 'on-good' : ''}" style="padding:8px 12px;font-size:0.84rem;" onclick="setReaction('${id}','good')">😍 잘 먹어요</button>
-    <button class="r-btn ${react === 'soso' ? 'on-soso' : ''}" style="padding:8px 12px;font-size:0.84rem;" onclick="setReaction('${id}','soso')">😐 보통이에요</button>
-    <button class="r-btn ${react === 'nope' ? 'on-nope' : ''}" style="padding:8px 12px;font-size:0.84rem;" onclick="setReaction('${id}','nope')">🙅 안 먹어요</button>
+    <button class="r-btn ${react === 'good' ? 'on-good' : ''}" aria-pressed="${react === 'good'}" style="padding:8px 12px;font-size:0.84rem;" onclick="setReaction('${id}','good')">😍 잘 먹어요</button>
+    <button class="r-btn ${react === 'soso' ? 'on-soso' : ''}" aria-pressed="${react === 'soso'}" style="padding:8px 12px;font-size:0.84rem;" onclick="setReaction('${id}','soso')">😐 보통이에요</button>
+    <button class="r-btn ${react === 'nope' ? 'on-nope' : ''}" aria-pressed="${react === 'nope'}" style="padding:8px 12px;font-size:0.84rem;" onclick="setReaction('${id}','nope')">🙅 안 먹어요</button>
   `;
-  document.getElementById("modalBackdrop").classList.add("open");
-}
-
-function closeModal(ev) {
-  if (!ev || ev.target.id === "modalBackdrop") {
-    document.getElementById("modalBackdrop").classList.remove("open");
+  const backdrop = document.getElementById("modalBackdrop");
+  if (!backdrop.classList.contains("open")) {
+    /* 휴대폰 뒤로가기로 창만 닫히도록 기록을 하나 쌓아 둔다 */
+    history.pushState({ mealModal: true }, "");
+    backdrop.classList.add("open");
+    document.body.classList.add("modal-open");
   }
 }
 
+function hideModal() {
+  document.getElementById("modalBackdrop").classList.remove("open");
+  document.body.classList.remove("modal-open");
+}
+
+function closeModal(ev) {
+  if (ev && ev.target.id !== "modalBackdrop") return;
+  if (!document.getElementById("modalBackdrop").classList.contains("open")) return;
+  if (history.state && history.state.mealModal) history.back();
+  else hideModal();
+}
+
+window.addEventListener("popstate", hideModal);
+document.addEventListener("keydown", ev => {
+  if (ev.key === "Escape") closeModal();
+});
+
 function getSlotValue(key) {
-  return localStorage.getItem("meal_plan_" + key) || DEFAULT_PLAN[key] || RECIPES[0].id;
+  const v = localStorage.getItem("meal_plan_" + key);
+  if (v === "") return "";  /* 비운 칸 */
+  if (v && RECIPES.some(r => r.id === v)) return v;
+  return DEFAULT_PLAN[key] || "";
 }
 function saveSlot(key, val) {
   localStorage.setItem("meal_plan_" + key, val);
+  renderShopList();
+}
+
+function todayDayName() {
+  return DAYS[(new Date().getDay() + 6) % 7];  /* getDay: 0=일요일 */
 }
 
 function renderPlanner() {
   const list = document.getElementById("plannerList");
-  const optionsHtml = (selected) => RECIPES.map(r =>
-    `<option value="${r.id}" ${r.id === selected ? "selected" : ""}>${r.emoji} ${r.title} (${r.time})</option>`
-  ).join("");
+  const notes = r => {
+    const n = [];
+    if (getReaction(r.id) === "nope") n.push("🙅 안 먹어요");
+    const hit = excludedHits(r);
+    if (hit.length) n.push("🚫 " + hit.join("·"));
+    return n.length ? " · " + n.join(" · ") : "";
+  };
+  /* 🙅·🚫 메뉴는 목록 아래쪽으로 */
+  const ordered = RECIPES.slice().sort((a, b) => (notes(a) ? 1 : 0) - (notes(b) ? 1 : 0));
+  const optionsHtml = (selected) =>
+    `<option value="" ${selected === "" ? "selected" : ""}>— 비우기 —</option>` +
+    ordered.map(r =>
+      `<option value="${r.id}" ${r.id === selected ? "selected" : ""}>${r.emoji} ${r.title} (${r.time})${notes(r)}</option>`
+    ).join("");
+  const today = todayDayName();
 
   list.innerHTML = DAYS.map(day => `
-    <div class="day-card">
+    <div class="day-card ${day === today ? "today" : ""}" ${day === today ? 'id="todayCard"' : ""}>
       <div class="day-head">
         <span>${day}요일</span>
+        ${day === today ? '<span class="today-badge">오늘</span>' : ""}
       </div>
       <div class="meal-slots">
         ${SLOTS.map(s => {
@@ -1145,7 +1285,7 @@ function renderPlanner() {
           return `
             <div class="slot-box">
               <div class="slot-label">${s.label}</div>
-              <select class="slot-select" onchange="saveSlot('${k}', this.value)">
+              <select class="slot-select" aria-label="${day}요일 ${s.label}" onchange="saveSlot('${k}', this.value)">
                 ${optionsHtml(val)}
               </select>
             </div>
@@ -1154,8 +1294,64 @@ function renderPlanner() {
       </div>
     </div>
   `).join("");
+  renderShopList();
+  const tc = document.getElementById("todayCard");
+  if (tc) tc.scrollIntoView({ block: "center" });
 }
 
+/* 이번 주 식단표 재료를 모아 장보기 체크리스트로 */
+const SHOP_KEY = "meal_shop_checked";
+function getShopChecked() {
+  try { return JSON.parse(localStorage.getItem(SHOP_KEY) || "[]"); } catch (e) { return []; }
+}
+function toggleShop(item, on) {
+  const cur = getShopChecked().filter(x => x !== item);
+  if (on) cur.push(item);
+  localStorage.setItem(SHOP_KEY, JSON.stringify(cur));
+  renderShopList();
+}
+function resetShop() {
+  localStorage.removeItem(SHOP_KEY);
+  renderShopList();
+}
+function renderShopList() {
+  const box = document.getElementById("shopList");
+  const counts = new Map();
+  let meals = 0;
+  DAYS.forEach(day => SLOTS.forEach(s => {
+    const r = RECIPES.find(x => x.id === getSlotValue(day + "_" + s.key));
+    if (!r) return;
+    meals++;
+    r.ingredients.forEach(i => counts.set(i, (counts.get(i) || 0) + 1));
+  }));
+  if (!counts.size) {
+    box.innerHTML = `<div class="shop-card"><div class="shop-head"><h3>🛒 이번 주 장보기 목록</h3></div><p class="shop-sub">식단표에 메뉴를 넣으면 필요한 재료가 여기에 모여요.</p></div>`;
+    return;
+  }
+  const checked = getShopChecked();
+  const esc = t => t.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+  const items = [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "ko"));
+  box.innerHTML = `
+    <div class="shop-card">
+      <div class="shop-head">
+        <h3>🛒 이번 주 장보기 목록</h3>
+        <button class="shop-reset" type="button" onclick="resetShop()">체크 초기화</button>
+      </div>
+      <p class="shop-sub">식단표 ${meals}끼에 들어가는 재료예요. 오른쪽 숫자는 이번 주에 쓰는 횟수(레시피 1회분 기준)예요.</p>
+      <ul class="shop-list">
+        ${items.map(([name, n]) => {
+          const on = checked.includes(name);
+          return `<li class="${on ? "done" : ""}"><label>
+            <input type="checkbox" ${on ? "checked" : ""} data-item="${esc(name)}" onchange="toggleShop(this.dataset.item, this.checked)">
+            <span>${esc(name)}</span><span class="shop-count">×${n}</span>
+          </label></li>`;
+        }).join("")}
+      </ul>
+    </div>`;
+}
+
+document.getElementById("recipesTab").textContent = `🍳 쉬운 레시피 (${RECIPES.length})`;
+renderExcludeChips();
 renderRecipes();
 </script>
 </body>
