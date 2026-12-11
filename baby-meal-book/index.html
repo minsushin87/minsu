@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>우리 아기 초간단 식단</title>
+<style>
+  :root {
+    --bg: #FFFBF4;
+    --surface: #FFFFFF;
+    --surface-soft: #F7F0E4;
+    --border: #EADFCB;
+    --text: #2B241E;
+    --text-muted: #7B6D60;
+    --accent: #E26D47;
+    --accent-soft: #FCEAE3;
+    --sage: #4E7F5B;
+    --sage-soft: #E7F1E9;
+    --butter: #E8A528;
+    --butter-soft: #FDF3DC;
+    --shadow: 0 4px 16px rgba(43, 36, 30, 0.06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #171411;
+      --surface: #221E1A;
+      --surface-soft: #2C2620;
+      --border: #3B332B;
+      --text: #F4ECE1;
+      --text-muted: #A99B8D;
+      --accent: #F0835F;
+      --accent-soft: #3B241C;
+      --sage: #73AC82;
+      --sage-soft: #1E2E23;
+      --butter: #F2BA49;
+      --butter-soft: #362A14;
+      --shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
+  .wrap {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 16px 16px calc(28px + env(safe-area-inset-bottom));
+  }
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .title-box h1 {
+    margin: 0;
+    font-family: "Jua", "Pretendard", sans-serif;
+    font-size: 1.45rem;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .subtitle {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+  .age-box {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .age-pill {
+    background: var(--butter-soft);
+    color: var(--butter);
+    font-weight: 700;
+    font-size: 0.78rem;
+    padding: 5px 11px;
+    border-radius: 999px;
+    border: 1px solid color-mix(in srgb, var(--butter) 30%, transparent);
+    white-space: nowrap;
+  }
+  .age-pill[hidden] { display: none; }
+  .bday-btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-muted);
+    font-family: inherit;
+    font-size: 0.76rem;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .bday-btn:active { transform: scale(0.97); }
+  .bday-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px 14px;
+    margin: -4px 0 14px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .bday-panel[hidden] { display: none; }
+  .bday-panel label {
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+  .bday-input {
+    flex: 1;
+    min-width: 140px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface-soft);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.86rem;
+  }
+  .bday-save, .bday-reset {
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-family: inherit;
+    font-size: 0.84rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .bday-save {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+  }
+  .bday-reset {
+    background: var(--surface-soft);
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+  }
+  .bday-hint {
+    flex-basis: 100%;
+    font-size: 0.74rem;
+    color: var(--text-muted);
+  }
+  .bday-hint.warn { color: var(--accent); font-weight: 600; }
+
+  /* Top mode tabs */
+  .mode-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    background: var(--surface-soft);
+    padding: 4px;
+    border-radius: 14px;
+    margin-bottom: 14px;
+  }
+  .mode-btn {
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 9px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .mode-btn.active {
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+
+  /* Random picker banner */
+  .picker-card {
+    background: linear-gradient(135deg, var(--accent-soft), var(--butter-soft));
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .picker-text strong {
+    display: block;
+    font-size: 0.95rem;
+    margin-bottom: 2px;
+  }
+  .picker-text span {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+  .pick-btn {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    padding: 10px 14px;
+    font-family: "Jua", "Pretendard", sans-serif;
+    font-size: 0.92rem;
+    cursor: pointer;
+    white-space: nowrap;
+    box-shadow: 0 3px 10px color-mix(in srgb, var(--accent) 30%, transparent);
+  }
+  .pick-btn:active { transform: scale(0.97); }
+
+  /* Search & Filter */
+  .search-row {
+    margin-bottom: 10px;
+  }
+  .search-input {
+    width: 100%;
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.9rem;
+    outline: none;
+  }
+  .search-input:focus {
+    border-color: var(--accent);
+  }
+  .chips {
+    display: flex;
+    gap: 7px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    margin-bottom: 12px;
+    scrollbar-width: none;
+    min-width: 0;
+  }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-muted);
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .chip.active {
+    background: var(--text);
+    color: var(--bg);
+    border-color: var(--text);
+  }
+
+  /* Recipe Grid */
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  @media (min-width: 640px) {
+    .grid { grid-template-columns: 1fr 1fr; }
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 14px 15px;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    transition: transform 0.12s ease;
+    min-width: 0;
+  }
+  .card:active { transform: scale(0.985); }
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .card-title {
+    font-family: "Jua", "Pretendard", sans-serif;
+    font-size: 1.08rem;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .time-badge {
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 8px;
+    background: var(--surface-soft);
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-bottom: 8px;
+  }
+  .tag {
+    font-size: 0.72rem;
+    padding: 2px 7px;
+    border-radius: 6px;
+    font-weight: 600;
+  }
+  .tag.cat { background: var(--accent-soft); color: var(--accent); }
+  .tag.tool { background: var(--sage-soft); color: var(--sage); }
+  .tag.fav { background: var(--butter-soft); color: var(--butter); }
+  .ing-preview {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    margin: 0 0 10px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 8px;
+    border-top: 1px dashed var(--border);
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
+  .react-pills {
+    display: flex;
+    gap: 4px;
+  }
+  .r-btn {
+    border: 1px solid var(--border);
+    background: transparent;
+    border-radius: 8px;
+    padding: 3px 7px;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .r-btn.on-good { background: var(--sage-soft); color: var(--sage); border-color: var(--sage); font-weight: 700; }
+  .r-btn.on-soso { background: var(--butter-soft); color: var(--butter); border-color: var(--butter); font-weight: 700; }
+  .r-btn.on-nope { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); font-weight: 700; }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+    z-index: 100;
+  }
+  .modal-backdrop.open { display: flex; }
+  @media (min-width: 640px) {
+    .modal-backdrop { align-items: center; padding: 20px; }
+  }
+  .modal {
+    background: var(--surface);
+    width: 100%;
+    max-width: 560px;
+    max-height: 88vh;
+    overflow-y: auto;
+    border-radius: 22px 22px 0 0;
+    padding: 20px 18px calc(24px + env(safe-area-inset-bottom));
+    box-shadow: 0 -6px 30px rgba(0,0,0,0.2);
+  }
+  @media (min-width: 640px) {
+    .modal { border-radius: 22px; padding-bottom: 22px; }
+  }
+  .modal-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .modal-head h2 {
+    margin: 0;
+    font-family: "Jua", "Pretendard", sans-serif;
+    font-size: 1.3rem;
+  }
+  .close-btn {
+    border: none;
+    background: var(--surface-soft);
+    color: var(--text);
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    font-size: 1.1rem;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .sec-title {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin: 14px 0 6px;
+    text-transform: uppercase;
+  }
+  .ing-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .ing-item {
+    background: var(--surface-soft);
+    padding: 5px 10px;
+    border-radius: 8px;
+    font-size: 0.84rem;
+  }
+  .steps {
+    margin: 0;
+    padding-left: 18px;
+  }
+  .steps li {
+    margin-bottom: 7px;
+    font-size: 0.9rem;
+  }
+  .tip-box {
+    background: var(--butter-soft);
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-size: 0.83rem;
+    margin-top: 12px;
+  }
+  .modal-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 14px;
+    flex-wrap: wrap;
+  }
+
+  /* Planner tab */
+  .planner-wrap { display: none; }
+  .planner-wrap.active { display: block; }
+  .recipes-wrap { display: none; }
+  .recipes-wrap.active { display: block; }
+
+  .day-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    box-shadow: var(--shadow);
+  }
+  .day-head {
+    font-family: "Jua", "Pretendard", sans-serif;
+    font-size: 1rem;
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .meal-slots {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  @media (min-width: 640px) {
+    .meal-slots { grid-template-columns: 1fr 1fr 1fr; }
+  }
+  .slot-box {
+    background: var(--surface-soft);
+    border-radius: 10px;
+    padding: 8px 10px;
+  }
+  .slot-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin-bottom: 3px;
+  }
+  .slot-select {
+    width: 100%;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    border-radius: 8px;
+    padding: 6px 8px;
+    font-family: inherit;
+    font-size: 0.82rem;
+  }
+
+  .ask-pickle {
+    display: block;
+    text-align: center;
+    margin-top: 18px;
+    padding: 12px;
+    border-radius: 14px;
+    background: var(--surface-soft);
+    color: var(--text);
+    text-decoration: none;
+    font-size: 0.86rem;
+    font-weight: 600;
+    border: 1px dashed var(--border);
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="title-box">
+      <h1><span aria-hidden="true">🥄</span><span id="headerAge" hidden></span><span>아기 초간단 식단</span></h1>
+      <div class="subtitle">한그릇 덮밥 · 전자레인지 5분 컷 · 냉동 반찬</div>
+    </div>
+    <div class="age-box">
+      <div class="age-pill" id="agePill" hidden></div>
+      <button class="bday-btn" id="bdayBtn" type="button" onclick="toggleBdayPanel()" aria-expanded="false" aria-label="아기 생년월일 설정">🎂 생일</button>
+    </div>
+  </header>
+
+  <div class="bday-panel" id="bdayPanel" hidden>
+    <label for="bdayInput">아기 생년월일</label>
+    <input class="bday-input" type="date" id="bdayInput" onchange="saveBday()">
+    <button class="bday-save" type="button" onclick="saveBday()">저장</button>
+    <button class="bday-reset" type="button" onclick="clearBday()">초기화</button>
+    <div class="bday-hint" id="bdayHint">이 브라우저에만 저장되고 서버로 보내지 않아요.</div>
+  </div>
+
+  <div class="mode-tabs">
+    <button class="mode-btn active" onclick="switchMode('recipes', this)">🍳 쉬운 레시피 (15)</button>
+    <button class="mode-btn" onclick="switchMode('planner', this)">📅 이번 주 식단표</button>
+  </div>
+
+  <div id="recipesView" class="recipes-wrap active">
+    <div class="picker-card">
+      <div class="picker-text">
+        <strong id="pickTitle">오늘 뭐 먹이지? 고민될 땐</strong>
+        <span id="pickDesc">아기 맞춤 초간단 메뉴를 바로 골라 드려요</span>
+      </div>
+      <button class="pick-btn" onclick="pickRandom()">🎲 랜덤 추천</button>
+    </div>
+
+    <div class="search-row">
+      <input id="searchInput" class="search-input" type="text" placeholder="재료나 메뉴 검색 (예: 애호박, 소고기, 계란, 5분)" oninput="renderRecipes()">
+    </div>
+
+    <div class="chips" id="filterChips">
+      <button class="chip active" onclick="setFilter('all', this)">전체</button>
+      <button class="chip" onclick="setFilter('onebowl', this)">🍚 한그릇·덮밥</button>
+      <button class="chip" onclick="setFilter('side', this)">🥦 초간단 반찬</button>
+      <button class="chip" onclick="setFilter('soup', this)">🍲 5분 국·탕</button>
+      <button class="chip" onclick="setFilter('micro', this)">⚡ 전자레인지</button>
+      <button class="chip" onclick="setFilter('good', this)">😍 잘먹는 메뉴</button>
+    </div>
+
+    <div class="grid" id="recipeGrid"></div>
+  </div>
+
+  <div id="plannerView" class="planner-wrap">
+    <div id="plannerList"></div>
+  </div>
+
+  <a class="ask-pickle" id="askPickleLink" href="prompt:아기 식단 미니앱에 냉장고 재료로 만들 수 있는 쉬운 레시피 하나 더 추가해 줘">
+    💬 꼬물에게 새 레시피 추가 요청하기
+  </a>
+</div>
+
+<div class="modal-backdrop" id="modalBackdrop" onclick="closeModal(event)">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="modal-head">
+      <div>
+        <h2 id="mTitle"></h2>
+        <div class="tags" id="mTags" style="margin-top:6px;"></div>
+      </div>
+      <button class="close-btn" onclick="closeModal()">✕</button>
+    </div>
+    <div class="sec-title">준비 재료 (아기 1~2끼 기준)</div>
+    <div class="ing-list" id="mIng"></div>
+    <div class="sec-title">초간단 만드는 법</div>
+    <ol class="steps" id="mSteps"></ol>
+    <div class="tip-box" id="mTip"></div>
+    <div id="mSourceBox" style="margin-top:12px;">
+      <a class="src-link" data-recipe-id="todalkim" href="https://www.agihanki.com/recipes/youtube/EaFvTkTzv6o" style="display:none;font-size:0.84rem;font-weight:600;color:var(--accent);text-decoration:none;">🎬 원본 영상 레시피 보기 (지율핑 · 2026.05)</a>
+      <a class="src-link" data-recipe-id="beef_fried" href="https://agimukgogago.tistory.com/119" style="display:none;font-size:0.84rem;font-weight:600;color:var(--accent);text-decoration:none;">🔗 원본 레시피 보기 (육아 블로그 · 2026.10)</a>
+      <a class="src-link" data-recipe-id="shrimp_enoki" href="https://www.youtube.com/watch?v=-jqYG8k8KEs" style="display:none;font-size:0.84rem;font-weight:600;color:var(--accent);text-decoration:none;">🎬 유튜브 영상 보기 (썬이쿡 · 2026.05)</a>
+      <a class="src-link" data-recipe-id="zucchini_risotto" href="https://www.agihanki.com/recipes/youtube/xY1-tRU7Md0" style="display:none;font-size:0.84rem;font-weight:600;color:var(--accent);text-decoration:none;">🎬 원본 영상 레시피 보기 (지율핑 · 2026.06)</a>
+      <a class="src-link" data-recipe-id="pumpkin_risotto" href="https://www.agihanki.com/recipes/youtube/xXUCyeGpKu0" style="display:none;font-size:0.84rem;font-weight:600;color:var(--accent);text-decoration:none;">🎬 원본 영상 레시피 보기 (지율핑 · 2026.02)</a>
+      <a class="src-link" data-recipe-id="micro_zucchini" href="https://www.youtube.com/watch?v=b2lepWhAr6w" style="display:none;font-size:0.84rem;font-weight:600;color:var(--accent);text-decoration:none;">🎬 유튜브 영상 보기 (Mori · 2026.04)</a>
+      <a class="src-link" data-recipe-id="micro_cabbage" href="https://www.agihanki.com/recipes/youtube/i0VJ__kYubI" style="display:none;font-size:0.84rem;font-weight:600;color:var(--accent);text-decoration:none;">🎬 원본 영상 레시피 보기 (사자부인 · 2026.11)</a>
+      <a class="src-link" data-recipe-id="potato_carrot" href="https://wanny.life/139" style="display:none;font-size:0.84rem;font-weight:600;color:var(--accent);text-decoration:none;">🔗 원본 레시피 보기 (아기 아빠 블로그 · 2026.11)</a>
+      <a class="src-link" data-recipe-id="veggie_jeon" href="https://www.10000recipe.com/recipe/7085919" style="display:none;font-size:0.84rem;font-weight:600;color:var(--accent);text-decoration:none;">🔗 원본 레시피 보기 (만개의레시피 하랑맘 · 2026.11)</a>
+      <a class="src-link" data-recipe-id="micro_potato_soup" href="https://www.agihanki.com/recipes/youtube/7ed1wB7T8OQ" style="display:none;font-size:0.84rem;font-weight:600;color:var(--accent);text-decoration:none;">🎬 원본 영상 레시피 보기 (승빈이네 · 2026.11)</a>
+      <a class="src-link" data-recipe-id="tofu_egg_soup" href="https://www.agihanki.com/recipes/youtube/pvLX-_7UbqY" style="display:none;font-size:0.84rem;font-weight:600;color:var(--accent);text-decoration:none;">🎬 원본 영상 레시피 보기 (지율핑 · 2026.01)</a>
+      <a class="src-link" data-recipe-id="pollack_soup" href="https://agimukgogago.tistory.com/191" style="display:none;font-size:0.84rem;font-weight:600;color:var(--accent);text-decoration:none;">🔗 원본 레시피 보기 (16개월 쌍둥이맘 · 2026.11)</a>
+      <a class="src-link" data-recipe-id="micro_beansprout_rice" href="https://www.agihanki.com/recipes/youtube/ate-6Ls7Qgc" style="display:none;font-size:0.84rem;font-weight:600;color:var(--accent);text-decoration:none;">🎬 원본 영상 레시피 보기 (아기한끼 · 2026.09)</a>
+      <a class="src-link" data-recipe-id="pork_donggeurang" href="https://www.agihanki.com/recipes/youtube/IqD-ztG0Yzw" style="display:none;font-size:0.84rem;font-weight:600;color:var(--accent);text-decoration:none;">🎬 원본 영상 레시피 보기 (승빈이네 · 2026.08)</a>
+      <a class="src-link" data-recipe-id="pork_soup_risotto" href="https://www.agihanki.com/recipes/youtube/BivnLTCol3A" style="display:none;font-size:0.84rem;font-weight:600;color:var(--accent);text-decoration:none;">🎬 원본 영상 레시피 보기 (지율핑 · 2026.07)</a>
+    </div>
+    <div class="modal-actions" id="mActions"></div>
+  </div>
+</div>
+
+<script>
+const RECIPES = [
+  {
+    id: "todalkim",
+    emoji: "🥚",
+    title: "소고기 연두부 계란 덮밥",
+    cat: "onebowl",
+    catLabel: "한그릇",
+    tool: "프라이팬",
+    micro: false,
+    time: "6분",
+    ingredients: ["연두부 1/2모", "달걀 1개", "소고기 큐브(또는 다짐육) 30g", "아기간장 1작은술", "밥 100g", "대파 약간"],
+    steps: [
+      "팬에 연두부를 넣고 주걱으로 부드럽게 으깨요.",
+      "달걀을 붓고 살짝 익으면 천천히 몽글하게 섞어요.",
+      "소고기 큐브에 아기간장을 넣어 살짝 졸인 뒤 연두부·달걀 위에 부어요.",
+      "따뜻한 밥 위에 올리고 다진 대파를 얹으면 완성!"
+    ],
+    tip: "연두부와 달걀이 부드러워서 아기가 술술 잘 넘겨요.",
+    sourceLabel: "지율핑 영상 레시피 (2026.05)",
+    sourceUrl: "https://www.agihanki.com/recipes/youtube/EaFvTkTzv6o"
+  },
+  {
+    id: "beef_fried",
+    emoji: "🥩",
+    title: "소고기 채소 볶음밥",
+    cat: "onebowl",
+    catLabel: "한그릇",
+    tool: "프라이팬",
+    micro: false,
+    time: "10분",
+    ingredients: ["소고기 다짐육 40g", "애호박·당근·양파 각 20g", "밥 100g", "아기간장 1/2작은술", "무염버터 3g"],
+    steps: [
+      "소고기는 키친타월로 핏물을 닦고 아기간장 살짝 묻혀 밑간해요.",
+      "애호박·당근·양파를 아기가 먹기 좋은 크기(5mm 내외)로 잘게 다져요.",
+      "팬에 양파·당근·애호박을 먼저 충분히 익히고 소고기를 풀어 볶아요.",
+      "버터 한 조각과 밥을 넣고 센 불에서 빠르게 섞어 볶으면 완성!"
+    ],
+    tip: "냉동 야채 큐브가 있으면 다질 필요 없이 바로 녹여 볶으면 5분 만에 끝나요.",
+    sourceLabel: "만개의레시피",
+    sourceUrl: "https://www.10000recipe.com/recipe/7031180"
+  },
+  {
+    id: "shrimp_enoki",
+    emoji: "🥩",
+    title: "소고기 애호박 덮밥 (밀프렙)",
+    cat: "onebowl",
+    catLabel: "한그릇",
+    tool: "프라이팬",
+    micro: false,
+    time: "10분",
+    ingredients: ["소고기 다짐육 50g", "애호박 1/3개", "버터 3g", "다진 마늘 약간", "밥 2공기", "물 조금"],
+    steps: [
+      "팬에 버터와 다진 마늘을 볶다가 소고기 다짐육을 익혀 잠시 빼둬요.",
+      "같은 팬에 다진 애호박을 볶다가 밥과 물을 조금 넣고 뚜껑 덮어 5분 쪄내듯 익혀요.",
+      "익힌 소고기를 다시 넣어 골고루 섞으면 한 끼 완성! (남으면 소분 냉동 가능)"
+    ],
+    tip: "한 번에 2~3끼 분량 만들어 실리콘 틀에 얼려 두면 바쁜 아침에 전자레인지로 바로 데워 줄 수 있어요.",
+    sourceLabel: "유튜브 썬이쿡 (2026.05)",
+    sourceUrl: "https://www.youtube.com/watch?v=-jqYG8k8KEs"
+  },
+  {
+    id: "zucchini_risotto",
+    emoji: "🧀",
+    title: "미역 두부 리조또",
+    cat: "onebowl",
+    catLabel: "한그릇",
+    tool: "프라이팬",
+    micro: false,
+    time: "8분",
+    ingredients: ["불린 미역 15g", "두부 40g", "소고기 큐브 30g", "버터 3g", "육수 1포", "밥 100g", "전분물 1큰술"],
+    steps: [
+      "물에 불린 미역을 잘게 자르고 버터·다진 마늘과 함께 볶아요.",
+      "전분물과 밥, 두부, 소고기 큐브를 넣고 골고루 섞어요.",
+      "아기 간장과 육수를 부어 걸쭉하게 끓인 뒤 참기름·참깨로 마무리!"
+    ],
+    tip: "미역과 두부 조합이라 부드럽고 칼슘·단백질까지 한 번에 챙길 수 있어요.",
+    sourceLabel: "지율핑 영상 레시피 (2026.06)",
+    sourceUrl: "https://www.agihanki.com/recipes/youtube/xY1-tRU7Md0"
+  },
+  {
+    id: "pumpkin_risotto",
+    emoji: "🥔",
+    title: "전자레인지 애호박 감자 두부밥",
+    cat: "onebowl",
+    catLabel: "한그릇",
+    tool: "전자레인지",
+    micro: true,
+    time: "5분",
+    ingredients: ["다진 감자 30g", "다진 애호박 25g", "연두부 30g", "아기치즈 1/2장", "밥 100g", "배도라지즙(또는 물) 2큰술"],
+    steps: [
+      "전자레인지 용기에 다진 감자와 배도라지즙(또는 물)을 넣고 전자레인지에 먼저 돌려 익혀요.",
+      "밥과 다진 애호박을 추가해 다시 돌린 뒤 아기간장 살짝 섞어요.",
+      "연두부와 아기치즈를 올리고 마지막으로 한 번 더 돌려 섞어 내요."
+    ],
+    tip: "불 안 쓰고 전자레인지만으로 5분 만에 완성되는 한그릇 메뉴예요.",
+    sourceLabel: "지율핑 영상 레시피 (2026.02)",
+    sourceUrl: "https://www.agihanki.com/recipes/youtube/xXUCyeGpKu0"
+  },
+  {
+    id: "micro_zucchini",
+    emoji: "🥦",
+    title: "브로콜리 두부전",
+    cat: "side",
+    catLabel: "반찬",
+    tool: "프라이팬",
+    micro: false,
+    time: "8분",
+    ingredients: ["두부 1/4모", "데친 브로콜리 약간", "달걀 1개", "부침가루(또는 쌀가루) 1큰술"],
+    steps: [
+      "두부는 물기를 꼭 짜서 으깨고, 데친 브로콜리는 잘게 다져요.",
+      "달걀과 쌀가루를 넣어 반죽을 만든 뒤 한 입 크기로 팬에 노릇하게 부쳐요."
+    ],
+    tip: "손으로 집어 먹기 좋은 자기주도식 반찬이라 아이들이 정말 잘 먹어요.",
+    sourceLabel: "유튜브 Mori (2026.04)",
+    sourceUrl: "https://www.youtube.com/watch?v=b2lepWhAr6w"
+  },
+  {
+    id: "micro_cabbage",
+    emoji: "🥬",
+    title: "전자레인지 4분 양배추계란찜",
+    cat: "side",
+    catLabel: "반찬",
+    tool: "전자레인지",
+    micro: true,
+    time: "4분",
+    ingredients: ["양배추 한 줌", "달걀 1개", "물 30ml", "쌀가루(생략 가능) 10g"],
+    steps: [
+      "양배추를 강판에 얇게 채 썰어 전자레인지 용기에 담아요.",
+      "달걀 1개, 물 30ml, 쌀가루 10g을 넣고 잘 섞어요.",
+      "전자레인지에 4분 돌린 뒤 속까지 익었는지 확인하고 한 김 식혀 썰어 내면 끝!"
+    ],
+    tip: "손으로 집어 먹기 좋고 4분이면 끝나는 진짜 아기 전용 전자레인지 반찬이에요.",
+    sourceLabel: "사자부인 영상 레시피 (2026.11)",
+    sourceUrl: "https://www.agihanki.com/recipes/youtube/i0VJ__kYubI"
+  },
+  {
+    id: "potato_carrot",
+    emoji: "🍄",
+    title: "소고기 버섯 리조또",
+    cat: "onebowl",
+    catLabel: "한그릇",
+    tool: "프라이팬",
+    micro: false,
+    time: "10분",
+    ingredients: ["소고기 다짐육 40g", "새송이버섯 40g", "양파 30g", "버터 3g", "우유 100ml", "밥 120g", "아기치즈 1장"],
+    steps: [
+      "팬에 버터를 두르고 다진 새송이버섯과 양파를 볶다가 소고기를 넣어 충분히 익혀요.",
+      "재료가 잠길 정도로 우유를 붓고 밥을 넣어 걸쭉하게 끓여요.",
+      "아기치즈를 넣고 녹을 때까지 섞은 뒤 한 김 식혀 내면 완성!"
+    ],
+    tip: "식으면 더 꾸덕해지니 우유를 살짝 넉넉히 잡으면 촉촉하게 먹이기 좋아요.",
+    sourceLabel: "아기 아빠 조리기록 (2026.11)",
+    sourceUrl: "https://wanny.life/139"
+  },
+  {
+    id: "veggie_jeon",
+    emoji: "🥞",
+    title: "크래미 애호박전 (5분 반찬)",
+    cat: "side",
+    catLabel: "반찬",
+    tool: "프라이팬",
+    micro: false,
+    time: "7분",
+    ingredients: ["크래미 1개", "애호박 1/4개", "달걀 1개", "쌀가루 1큰술", "현미유 약간"],
+    steps: [
+      "애호박은 얇게 채 썰고 크래미는 잘게 찢어 볼에 담아요.",
+      "달걀 1개와 쌀가루 1큰술을 넣고 잘 섞어 반죽을 만들어요.",
+      "팬에 아기가 한 손으로 쥐고 먹기 좋은 크기로 노릇하게 구워 내면 끝!"
+    ],
+    tip: "밥태기일 때 5분 핑거푸드 반찬으로 딱이에요.",
+    sourceLabel: "만개의레시피 하랑맘 (2026.11)",
+    sourceUrl: "https://www.10000recipe.com/recipe/7085919"
+  },
+  {
+    id: "micro_potato_soup",
+    emoji: "🍲",
+    title: "한그릇 사골 순두부계란국",
+    cat: "soup",
+    catLabel: "국·탕",
+    tool: "냄비",
+    micro: false,
+    time: "7분",
+    ingredients: ["사골곰탕 육수 250ml", "순두부 1/3봉", "달걀 1개", "애호박·당근·양파 약간", "참기름 약간"],
+    steps: [
+      "냄비에 사골곰탕 육수와 잘게 썬 채소를 넣고 끓여요.",
+      "풀어둔 달걀물을 넣고 젓지 않고 익힌 뒤 순두부를 떠 넣어요.",
+      "밥 위에 얹고 참기름 한 방울 떨어뜨리면 든든한 한 그릇 끝!"
+    ],
+    tip: "시판 사골곰탕이 간이 돼 있으면 따로 소금·간장 추가 안 해도 돼요.",
+    sourceLabel: "승빈이네 영상 레시피 (2026.11)",
+    sourceUrl: "https://www.agihanki.com/recipes/youtube/7ed1wB7T8OQ"
+  },
+  {
+    id: "tofu_egg_soup",
+    emoji: "🥣",
+    title: "아기 양배추 계란 스프",
+    cat: "soup",
+    catLabel: "국·탕",
+    tool: "냄비",
+    micro: false,
+    time: "6분",
+    ingredients: ["양배추·브로콜리 각 20g", "달걀 1개", "물(또는 채수) 200ml", "전분물 1큰술", "아기간장·다진 마늘 약간"],
+    steps: [
+      "양배추와 브로콜리를 잘게 썰어 끓는 물에 다진 마늘과 함께 넣어요.",
+      "다시 끓어오르면 전분물과 아기간장 약간을 넣어 섞어요.",
+      "풀어둔 달걀을 천천히 부어 저어가며 한 김 끓이면 부드러운 스프 완성!"
+    ],
+    tip: "걸쭉하고 부드러워서 목 넘김이 편하고, 밥을 살짝 말아 주어도 잘 먹어요.",
+    sourceLabel: "지율핑 영상 레시피 (2026.01)",
+    sourceUrl: "https://www.agihanki.com/recipes/youtube/pvLX-_7UbqY"
+  },
+  {
+    id: "pollack_soup",
+    emoji: "🐟",
+    title: "무염 황태 계란국",
+    cat: "soup",
+    catLabel: "국·탕",
+    tool: "냄비",
+    micro: false,
+    time: "8분",
+    ingredients: ["황태채 한 줌", "무 한 조각", "달걀 1개", "참기름 1작은술", "물 250ml"],
+    steps: [
+      "황태채는 물에 불려 가시가 없는지 손으로 만져 확인한 뒤 잘게 가위로 잘라요.",
+      "냄비에 참기름을 두르고 황태와 나박 썬 무를 살짝 볶다가 물 250ml를 붓고 끓여요.",
+      "무가 투명하게 익으면 달걀물을 둘러 부어 익히면 뽀얀 국물 완성!"
+    ],
+    tip: "황태 잔가시만 꼭 손으로 훑어 제거해 주세요. 감칠맛이 진해서 간 안 해도 맛있어요.",
+    sourceLabel: "이유식을 부탁해",
+    sourceUrl: "https://www.culcat.co.kr/baby/age/15/"
+  },
+  {
+    id: "micro_beansprout_rice",
+    emoji: "🌱",
+    title: "전자레인지 소고기 콩나물밥",
+    cat: "onebowl",
+    catLabel: "한그릇",
+    tool: "전자레인지",
+    micro: true,
+    time: "4분",
+    ingredients: ["아기 밥 1공기", "콩나물 30g", "소고기 다짐육 30g", "물 20ml", "참기름 1작은술", "아기간장·깨 약간"],
+    steps: [
+      "전자레인지 용기에 아기 밥을 담고 콩나물을 잘게 잘라 올려요.",
+      "소고기와 물 20ml를 넣고 뚜껑을 덮어 전자레인지에 3분 30초 돌려요.",
+      "참기름, 아기간장 약간, 깨를 넣고 골고루 섞으면 완성!"
+    ],
+    tip: "냄비·프라이팬 설거지 없이 그릇 하나로 4분 만에 끝나는 초간단 한그릇이에요.",
+    sourceLabel: "아기한끼 영상 레시피 (2026.09)",
+    sourceUrl: "https://www.agihanki.com/recipes/youtube/ate-6Ls7Qgc"
+  },
+  {
+    id: "pork_donggeurang",
+    emoji: "🧆",
+    title: "아기 동그랑땡 (소분 냉동)",
+    cat: "side",
+    catLabel: "반찬",
+    tool: "프라이팬",
+    micro: false,
+    time: "15분",
+    ingredients: ["돼지고기 다짐육 100g", "두부 1/3모", "양파·파프리카·당근·애호박 각 약간", "전분가루 1큰술", "식용유 약간"],
+    steps: [
+      "돼지고기 핏물과 두부 물기를 키친타월로 꼭 빼고, 채소는 잘게 다져요.",
+      "모든 재료에 전분가루를 넣어 반죽한 뒤 아기 한입 크기로 동그랗게 빚어요.",
+      "기름 두른 팬에 앞뒤로 노릇하게 구워 식힌 뒤 소분해 냉동 보관해요."
+    ],
+    tip: "한 번에 넉넉히 부쳐 냉동해 두면 바쁜 날 전자레인지로 30초만 데워 줄 수 있어요.",
+    sourceLabel: "승빈이네 영상 레시피 (2026.08)",
+    sourceUrl: "https://www.agihanki.com/recipes/youtube/IqD-ztG0Yzw"
+  },
+  {
+    id: "pork_soup_risotto",
+    emoji: "🥣",
+    title: "전자레인지 돼지국밥 리조또",
+    cat: "onebowl",
+    catLabel: "한그릇",
+    tool: "전자레인지",
+    micro: true,
+    time: "5분",
+    ingredients: ["밥 100g", "돼지고기 다짐육 30g", "버섯 약간", "육수(또는 사골육수) 100ml", "아기치즈 1/2장", "다진 마늘·대파 약간"],
+    steps: [
+      "그릇에 밥을 담고 랩을 씌워 전자레인지에 2분 돌려 따뜻하게 데워요.",
+      "잘게 썬 돼지고기와 버섯, 다진 마늘, 육수를 넣고 2분 더 돌려요.",
+      "재료가 익으면 치즈를 넣고 섞은 뒤 대파·깨를 살짝 올려 완성!"
+    ],
+    tip: "전자레인지 4분 조리로 뚝딱 나오고 고기·치즈 조합이라 아기가 잘 먹어요.",
+    sourceLabel: "지율핑 영상 레시피 (2026.07)",
+    sourceUrl: "https://www.agihanki.com/recipes/youtube/BivnLTCol3A"
+  }
+];
+
+const DAYS = ["월", "화", "수", "목", "금", "토", "일"];
+const SLOTS = [
+  { key: "b", label: "아침" },
+  { key: "l", label: "점심" },
+  { key: "d", label: "저녁" }
+];
+const DEFAULT_PLAN = {
+  "월_b": "pumpkin_risotto", "월_l": "todalkim", "월_d": "tofu_egg_soup",
+  "화_b": "zucchini_risotto", "화_l": "beef_fried", "화_d": "pollack_soup",
+  "수_b": "todalkim", "수_l": "shrimp_enoki", "수_d": "micro_potato_soup",
+  "목_b": "pumpkin_risotto", "목_l": "beef_fried", "목_d": "micro_zucchini",
+  "금_b": "zucchini_risotto", "금_l": "todalkim", "금_d": "tofu_egg_soup",
+  "토_b": "veggie_jeon", "토_l": "shrimp_enoki", "토_d": "potato_carrot",
+  "일_b": "todalkim", "일_l": "beef_fried", "일_d": "pollack_soup"
+};
+
+let currentFilter = "all";
+
+/* 아기 개월수: 생년월일을 이 브라우저(localStorage)에 저장해 두고 그때그때 계산한다. */
+const BDAY_KEY = "baby_birthdate";
+let BABY_MONTHS = null;
+
+function readBday() {
+  const v = localStorage.getItem(BDAY_KEY) || "";
+  return /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : "";
+}
+
+function monthsSince(iso) {
+  if (!iso) return null;
+  const p = iso.split("-").map(Number);
+  const now = new Date();
+  let m = (now.getFullYear() - p[0]) * 12 + (now.getMonth() + 1 - p[1]);
+  if (now.getDate() < p[2]) m -= 1;
+  return m >= 0 ? m : null;
+}
+
+function agePrefix() {
+  return BABY_MONTHS === null ? "" : BABY_MONTHS + "개월 ";
+}
+
+function todayISO() {
+  const d = new Date();
+  const mm = String(d.getMonth() + 1).padStart(2, "0");
+  const dd = String(d.getDate()).padStart(2, "0");
+  return d.getFullYear() + "-" + mm + "-" + dd;
+}
+
+function applyAge() {
+  const bd = readBday();
+  BABY_MONTHS = monthsSince(bd);
+
+  const headerAge = document.getElementById("headerAge");
+  const agePill = document.getElementById("agePill");
+  const bdayBtn = document.getElementById("bdayBtn");
+
+  if (BABY_MONTHS === null) {
+    headerAge.textContent = "";
+    headerAge.hidden = true;
+    agePill.textContent = "";
+    agePill.hidden = true;
+    bdayBtn.setAttribute("aria-label", "아기 생년월일 설정");
+    document.getElementById("pickDesc").textContent = "아기 맞춤 초간단 메뉴를 바로 골라 드려요";
+  } else {
+    headerAge.textContent = BABY_MONTHS + "개월";
+    headerAge.hidden = false;
+    agePill.textContent = "생후 " + BABY_MONTHS + "개월 · 유아식";
+    agePill.hidden = false;
+    bdayBtn.setAttribute("aria-label", "아기 생년월일 변경");
+    document.getElementById("pickDesc").textContent = BABY_MONTHS + "개월 아기 맞춤 초간단 메뉴를 바로 골라 드려요";
+  }
+
+  document.getElementById("askPickleLink").href =
+    "prompt:" + agePrefix() + "아기 식단 미니앱에 냉장고 재료로 만들 수 있는 쉬운 레시피 하나 더 추가해 줘";
+
+  const input = document.getElementById("bdayInput");
+  input.value = bd;
+  input.max = todayISO();
+  return BABY_MONTHS;
+}
+
+function toggleBdayPanel() {
+  const panel = document.getElementById("bdayPanel");
+  const btn = document.getElementById("bdayBtn");
+  const open = panel.hidden;
+  panel.hidden = !open;
+  btn.setAttribute("aria-expanded", open ? "true" : "false");
+  if (open) {
+    applyAge();
+    const hint = document.getElementById("bdayHint");
+    hint.textContent = readBday()
+      ? "생년월일은 이 브라우저에만 저장되고 서버로 보내지 않아요."
+      : "아기 생년월일을 넣으면 개월수를 자동으로 세어 드려요.";
+    hint.classList.remove("warn");
+  }
+}
+
+function closeBdayPanel() {
+  document.getElementById("bdayPanel").hidden = true;
+  document.getElementById("bdayBtn").setAttribute("aria-expanded", "false");
+}
+
+function saveBday() {
+  const val = document.getElementById("bdayInput").value;
+  const hint = document.getElementById("bdayHint");
+  if (!val) {
+    hint.textContent = "생년월일을 골라 주세요.";
+    hint.classList.add("warn");
+    return;
+  }
+  if (monthsSince(val) === null) {
+    hint.textContent = "오늘보다 뒤 날짜는 넣을 수 없어요.";
+    hint.classList.add("warn");
+    return;
+  }
+  localStorage.setItem(BDAY_KEY, val);
+  applyAge();
+  hint.classList.remove("warn");
+  closeBdayPanel();
+}
+
+function clearBday() {
+  localStorage.removeItem(BDAY_KEY);
+  applyAge();
+  closeBdayPanel();
+}
+
+applyAge();
+
+function getReaction(id) {
+  return localStorage.getItem("meal_react_" + id) || "";
+}
+function setReaction(id, val, ev) {
+  if (ev) ev.stopPropagation();
+  const cur = getReaction(id);
+  const next = cur === val ? "" : val;
+  if (next) localStorage.setItem("meal_react_" + id, next);
+  else localStorage.removeItem("meal_react_" + id);
+  renderRecipes();
+  if (document.getElementById("modalBackdrop").classList.contains("open")) {
+    openModal(id);
+  }
+}
+
+function switchMode(mode, btn) {
+  document.querySelectorAll(".mode-btn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  document.getElementById("recipesView").classList.toggle("active", mode === "recipes");
+  document.getElementById("plannerView").classList.toggle("active", mode === "planner");
+  if (mode === "planner") renderPlanner();
+}
+
+function setFilter(f, btn) {
+  currentFilter = f;
+  document.querySelectorAll("#filterChips .chip").forEach(c => c.classList.remove("active"));
+  btn.classList.add("active");
+  renderRecipes();
+}
+
+function renderRecipes() {
+  const q = document.getElementById("searchInput").value.trim().toLowerCase();
+  const grid = document.getElementById("recipeGrid");
+  const filtered = RECIPES.filter(r => {
+    const react = getReaction(r.id);
+    if (currentFilter === "micro" && !r.micro) return false;
+    if (currentFilter === "good" && react !== "good") return false;
+    if (["onebowl", "side", "soup"].includes(currentFilter) && r.cat !== currentFilter) return false;
+    if (q) {
+      const hay = (r.title + " " + r.ingredients.join(" ") + " " + r.tool + " " + r.time).toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  if (!filtered.length) {
+    grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:30px 10px;color:var(--text-muted);font-size:0.9rem;">조건에 맞는 메뉴가 아직 없어요. 검색어를 지우거나 꼬물에게 새 레시피를 요청해 보세요!</div>`;
+    return;
+  }
+
+  grid.innerHTML = filtered.map(r => {
+    const react = getReaction(r.id);
+    return `
+      <div class="card" onclick="openModal('${r.id}')">
+        <div class="card-top">
+          <h3 class="card-title">${r.emoji} ${r.title}</h3>
+          <span class="time-badge">⏱ ${r.time}</span>
+        </div>
+        <div class="tags">
+          <span class="tag cat">${r.catLabel}</span>
+          <span class="tag tool">${r.tool}</span>
+          ${react === "good" ? '<span class="tag fav">😍 잘먹음</span>' : ''}
+        </div>
+        <p class="ing-preview">${r.ingredients.join(" · ")}</p>
+        <div class="card-footer">
+          <span>탭해서 레시피 보기</span>
+          <div class="react-pills">
+            <button class="r-btn ${react === 'good' ? 'on-good' : ''}" onclick="setReaction('${r.id}', 'good', event)">😍</button>
+            <button class="r-btn ${react === 'soso' ? 'on-soso' : ''}" onclick="setReaction('${r.id}', 'soso', event)">😐</button>
+            <button class="r-btn ${react === 'nope' ? 'on-nope' : ''}" onclick="setReaction('${r.id}', 'nope', event)">🙅</button>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+function pickRandom() {
+  const pool = RECIPES.filter(r => getReaction(r.id) !== "nope");
+  const pick = pool[Math.floor(Math.random() * pool.length)];
+  document.getElementById("pickTitle").textContent = `오늘 추천: ${pick.emoji} ${pick.title} (${pick.time})`;
+  document.getElementById("pickDesc").textContent = `${pick.tool} · ${pick.ingredients.slice(0,3).join(", ")} 등`;
+  openModal(pick.id);
+}
+
+function openModal(id) {
+  const r = RECIPES.find(x => x.id === id);
+  if (!r) return;
+  const react = getReaction(id);
+  document.getElementById("mTitle").textContent = `${r.emoji} ${r.title}`;
+  document.getElementById("mTags").innerHTML = `
+    <span class="tag cat">${r.catLabel}</span>
+    <span class="tag tool">${r.tool} · ${r.time}</span>
+  `;
+  document.getElementById("mIng").innerHTML = r.ingredients.map(i => `<span class="ing-item">${i}</span>`).join("");
+  document.getElementById("mSteps").innerHTML = r.steps.map(s => `<li>${s}</li>`).join("");
+  document.getElementById("mTip").innerHTML = `💡 <strong>${BABY_MONTHS === null ? "아기" : BABY_MONTHS + "개월"} 포인트:</strong> ${r.tip}`;
+  document.querySelectorAll("#mSourceBox .src-link").forEach(el => {
+    el.style.display = (el.getAttribute("data-recipe-id") === id) ? "inline-block" : "none";
+  });
+  document.getElementById("mActions").innerHTML = `
+    <button class="r-btn ${react === 'good' ? 'on-good' : ''}" style="padding:8px 12px;font-size:0.84rem;" onclick="setReaction('${id}','good')">😍 잘 먹어요</button>
+    <button class="r-btn ${react === 'soso' ? 'on-soso' : ''}" style="padding:8px 12px;font-size:0.84rem;" onclick="setReaction('${id}','soso')">😐 보통이에요</button>
+    <button class="r-btn ${react === 'nope' ? 'on-nope' : ''}" style="padding:8px 12px;font-size:0.84rem;" onclick="setReaction('${id}','nope')">🙅 안 먹어요</button>
+  `;
+  document.getElementById("modalBackdrop").classList.add("open");
+}
+
+function closeModal(ev) {
+  if (!ev || ev.target.id === "modalBackdrop") {
+    document.getElementById("modalBackdrop").classList.remove("open");
+  }
+}
+
+function getSlotValue(key) {
+  return localStorage.getItem("meal_plan_" + key) || DEFAULT_PLAN[key] || RECIPES[0].id;
+}
+function saveSlot(key, val) {
+  localStorage.setItem("meal_plan_" + key, val);
+}
+
+function renderPlanner() {
+  const list = document.getElementById("plannerList");
+  const optionsHtml = (selected) => RECIPES.map(r =>
+    `<option value="${r.id}" ${r.id === selected ? "selected" : ""}>${r.emoji} ${r.title} (${r.time})</option>`
+  ).join("");
+
+  list.innerHTML = DAYS.map(day => `
+    <div class="day-card">
+      <div class="day-head">
+        <span>${day}요일</span>
+      </div>
+      <div class="meal-slots">
+        ${SLOTS.map(s => {
+          const k = day + "_" + s.key;
+          const val = getSlotValue(k);
+          return `
+            <div class="slot-box">
+              <div class="slot-label">${s.label}</div>
+              <select class="slot-select" onchange="saveSlot('${k}', this.value)">
+                ${optionsHtml(val)}
+              </select>
+            </div>
+          `;
+        }).join("")}
+      </div>
+    </div>
+  `).join("");
+}
+
+renderRecipes();
+</script>
+</body>
+</html>
