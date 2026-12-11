@@ -648,13 +648,13 @@ const RECIPES = [
     tool: "프라이팬",
     micro: false,
     time: "15분",
-    ingredients: ["소고기 다짐육 70g", "애호박 50g", "양파 30g", "팽이버섯 30g", "대파 30g", "아기치즈 1장", "계란 1개", "밥 100g", "무염버터 약간", "아기간장 약간", "굴소스(선택, 생략 권장)", "맛술(선택, 아기는 생략 권장)"],
+    ingredients: ["소고기 다짐육 70g", "애호박 50g", "양파 30g", "팽이버섯 30g", "대파 30g", "아기치즈 1장", "달걀 1개", "밥 100g", "무염버터 약간", "아기간장 약간", "굴소스(선택, 생략 권장)", "맛술(선택, 아기는 생략 권장)"],
     steps: [
       "소고기 다짐육은 키친타월이나 찬물로 핏물을 제거해요.",
       "애호박·양파·팽이버섯·대파는 아이가 먹기 좋은 크기로 잘게 다져요.",
       "예열한 팬에 무염버터를 녹이고 다진 야채와 소고기를 넣어 볶아요.",
       "야채가 어느 정도 볶아지면 아기간장을 약간 넣고 같이 볶아요. (맛술은 아기용이면 생략해요.)",
-      "재료를 한쪽으로 밀어두고 계란을 풀어 함께 볶아요.",
+      "재료를 한쪽으로 밀어두고 달걀을 풀어 함께 볶아요.",
       "밥을 넣고 잘 섞이도록 볶아요. 간이 부족하면 굴소스를 아주 약간 넣어요. (아기용은 굴소스 없이 아기간장만으로 간을 맞춰요.)",
       "완성된 볶음밥 위에 아기치즈를 잘라 올리면 끝!"
     ],
@@ -1107,7 +1107,9 @@ function setFilter(f, btn) {
 }
 
 function renderRecipes() {
-  const q = document.getElementById("searchInput").value.trim().toLowerCase();
+  /* 검색어는 '계란'과 '달걀'을 같은 재료로 본다 (재료 표기는 '달걀'로 통일) */
+  const normEgg = s => s.replace(/계란/g, "달걀");
+  const q = normEgg(document.getElementById("searchInput").value.trim().toLowerCase());
   const grid = document.getElementById("recipeGrid");
   const filtered = RECIPES.filter(r => {
     const react = getReaction(r.id);
@@ -1116,7 +1118,7 @@ function renderRecipes() {
     if (currentFilter === "good" && react !== "good") return false;
     if (["onebowl", "side", "soup"].includes(currentFilter) && r.cat !== currentFilter) return false;
     if (q) {
-      const hay = (r.title + " " + r.ingredients.join(" ") + " " + r.tool + " " + r.time + " " + r.catLabel).toLowerCase();
+      const hay = normEgg(r.title + " " + r.ingredients.join(" ") + " " + r.tool + " " + r.time + " " + r.catLabel).toLowerCase();
       if (!hay.includes(q)) return false;
     }
     return true;
