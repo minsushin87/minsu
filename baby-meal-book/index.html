@@ -502,20 +502,6 @@
     font-family: inherit;
     font-size: 0.82rem;
   }
-
-  .ask-pickle {
-    display: block;
-    text-align: center;
-    margin-top: 18px;
-    padding: 12px;
-    border-radius: 14px;
-    background: var(--surface-soft);
-    color: var(--text);
-    text-decoration: none;
-    font-size: 0.86rem;
-    font-weight: 600;
-    border: 1px dashed var(--border);
-  }
 </style>
 </head>
 <body>
@@ -572,10 +558,6 @@
   <div id="plannerView" class="planner-wrap">
     <div id="plannerList"></div>
   </div>
-
-  <a class="ask-pickle" id="askPickleLink" href="prompt:아기 식단 미니앱에 냉장고 재료로 만들 수 있는 쉬운 레시피 하나 더 추가해 줘">
-    💬 꼬물에게 새 레시피 추가 요청하기
-  </a>
 </div>
 
 <div class="modal-backdrop" id="modalBackdrop" onclick="closeModal(event)">
@@ -939,10 +921,6 @@ function monthsSince(iso) {
   return m >= 0 ? m : null;
 }
 
-function agePrefix() {
-  return BABY_MONTHS === null ? "" : BABY_MONTHS + "개월 ";
-}
-
 function todayISO() {
   const d = new Date();
   const mm = String(d.getMonth() + 1).padStart(2, "0");
@@ -973,9 +951,6 @@ function applyAge() {
     bdayBtn.setAttribute("aria-label", "아기 생년월일 변경");
     document.getElementById("pickDesc").textContent = BABY_MONTHS + "개월 아기 맞춤 초간단 메뉴를 바로 골라 드려요";
   }
-
-  document.getElementById("askPickleLink").href =
-    "prompt:" + agePrefix() + "아기 식단 미니앱에 냉장고 재료로 만들 수 있는 쉬운 레시피 하나 더 추가해 줘";
 
   const input = document.getElementById("bdayInput");
   input.value = bd;
