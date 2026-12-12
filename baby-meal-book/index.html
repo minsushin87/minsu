@@ -929,6 +929,53 @@ const RECIPES = [
     tip: "전자레인지만으로 뚝딱 나오고 고기·치즈 조합이라 아기가 잘 먹어요. 원본에는 소금이 들어가지만 아기에게는 치즈 간으로 충분해요.",
     sourceLabel: "지율핑 영상 레시피 (2026.07)",
     sourceUrl: "https://www.agihanki.com/recipes/youtube/BivnLTCol3A"
+  },
+  {
+    id: "beef_seaweed_soup",
+    allergens: ["소고기"],
+    emoji: "🌊",
+    title: "무염 소고기 미역국 (냉동 소분)",
+    cat: "soup",
+    catLabel: "국·탕",
+    tool: "냄비",
+    micro: false,
+    time: "40분",
+    ingredients: ["소고기 다짐육 100g", "건미역 3g", "무염 채수 500ml", "양파 1/2개", "참기름 약간"],
+    steps: [
+      "건미역 3g을 물에 15분 불려요.",
+      "불린 미역은 냄비에 넣고 물기가 날아가도록 볶다가, 아기가 먹기 좋은 크기로 잘라요.",
+      "참기름 약간을 넣고 약불에서 한 번 더 볶아요.",
+      "다짐육 100g을 넣고 속까지 완전히 익을 때까지 볶아요.",
+      "무염 채수 500ml를 붓고 끓이다가 떠오르는 불순물을 걷어요.",
+      "양파 1/2개를 넣고 약불에서 20분 끓여요.",
+      "양파는 건져내고 한 끼씩 소분해 냉장 2일, 나머지는 냉동 보관해요."
+    ],
+    tip: "소고기 100g으로 약 5끼 분량이 나와요. 간을 전혀 하지 않아도 소고기·미역·양파 단맛으로 충분하고, 남은 국은 한 끼씩 얼려 두면 바쁜 날 데워 주기만 하면 돼요.",
+    sourceLabel: "유튜브 윤약사의 서재 (2026.07)",
+    sourceUrl: "https://www.youtube.com/watch?v=RXiYU8O1oqc"
+  },
+  {
+    id: "beef_egg_porridge",
+    allergens: ["달걀", "소고기"],
+    emoji: "🍚",
+    title: "전자레인지 소고기 계란 야채죽",
+    cat: "onebowl",
+    catLabel: "한그릇",
+    tool: "전자레인지",
+    micro: true,
+    time: "5분",
+    ingredients: ["소고기 다짐육 20g", "당근 20g", "양파 20g", "애호박 20g", "달걀 1개", "밥 80~100g", "참기름 1큰술", "깨 약간"],
+    steps: [
+      "당근·양파·애호박은 잘게 다지고, 소고기는 키친타월로 핏물을 빼요.",
+      "전자레인지 용기에 소고기와 다진 채소를 담고 뚜껑을 덮어 1분 30초 돌려요.",
+      "달걀을 풀어 넣고 섞은 뒤 뚜껑을 덮어 2분 더 돌려요.",
+      "고기와 달걀이 속까지 익었는지 확인해요. 덜 익었으면 30초씩 더 돌려요.",
+      "익은 재료를 숟가락으로 으깨고 밥을 넣어 비벼요.",
+      "참기름과 깨를 넣고 골고루 섞으면 완성!"
+    ],
+    tip: "밥을 잘 안 먹는 아기에게 진밥처럼 무르게 만들어 주는 한 그릇이에요. 참기름과 깨는 마지막에 넣어야 고소한 향이 살아 있어요.",
+    sourceLabel: "유튜브 육아템검증소 (2026.04)",
+    sourceUrl: "https://www.youtube.com/watch?v=pqaKfZ8Gbrc"
   }
 ];
 
@@ -940,12 +987,12 @@ const SLOTS = [
 ];
 const DEFAULT_PLAN = {
   "월_b": "pumpkin_risotto", "월_l": "todalkim", "월_d": "tofu_egg_soup",
-  "화_b": "zucchini_risotto", "화_l": "beef_fried", "화_d": "pollack_soup",
-  "수_b": "todalkim", "수_l": "shrimp_enoki", "수_d": "micro_potato_soup",
-  "목_b": "pumpkin_risotto", "목_l": "beef_fried", "목_d": "micro_zucchini",
-  "금_b": "zucchini_risotto", "금_l": "todalkim", "금_d": "tofu_egg_soup",
-  "토_b": "veggie_jeon", "토_l": "shrimp_enoki", "토_d": "potato_carrot",
-  "일_b": "todalkim", "일_l": "beef_fried", "일_d": "pollack_soup"
+  "화_b": "micro_beansprout_rice", "화_l": "beef_fried", "화_d": "pollack_soup",
+  "수_b": "beef_egg_porridge", "수_l": "shrimp_enoki", "수_d": "micro_potato_soup",
+  "목_b": "pork_soup_risotto", "목_l": "potato_carrot", "목_d": "micro_cabbage",
+  "금_b": "beef_egg_porridge", "금_l": "zucchini_risotto", "금_d": "micro_zucchini",
+  "토_b": "veggie_jeon", "토_l": "pork_donggeurang", "토_d": "beef_seaweed_soup",
+  "일_b": "micro_cabbage", "일_l": "todalkim", "일_d": "micro_potato_soup"
 };
 
 let currentFilter = "all";
