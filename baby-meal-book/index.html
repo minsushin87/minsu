@@ -694,14 +694,15 @@ const RECIPES = [
     tool: "프라이팬",
     micro: false,
     time: "8분",
-    ingredients: ["불린 미역 15g", "두부 40g", "소고기 큐브 30g", "버섯 20g", "무염버터 3g", "무염 육수 1포", "밥 100g", "전분물 1큰술", "다진 마늘·아기간장 약간", "참기름·참깨 약간"],
+    ingredients: ["불린 미역 15g", "두부 40g", "소고기 큐브(익힌 것, 또는 다짐육) 30g", "버섯 20g", "무염버터 3g", "무염 채수 1포(또는 무염 소고기 육수)", "밥 100g", "전분물 1큰술", "다진 마늘·아기간장 약간", "참기름·참깨 약간"],
     steps: [
       "물에 불린 미역을 잘게 자르고 무염버터·다진 마늘과 함께 볶아요.",
       "잘게 다진 버섯을 넣고 숨이 죽을 때까지 볶아요.",
+      "다짐육을 쓰는 경우, 버섯을 볶은 팬에 다진 소고기를 넣고 속까지 완전히 익혀요. (익힌 큐브를 쓰면 이 단계는 건너뛰어요.)",
       "전분물과 밥, 두부, 소고기 큐브를 넣고 골고루 섞어요.",
-      "아기간장과 무염 육수를 부어 걸쭉하게 끓인 뒤 참기름·참깨로 마무리!"
+      "아기간장과 무염 채수 1포(또는 무염 소고기 육수)를 부어 걸쭉하게 끓인 뒤 참기름·참깨로 마무리!"
     ],
-    tip: "미역과 두부 조합이라 부드럽고 칼슘·단백질까지 한 번에 챙길 수 있어요.",
+    tip: "미역과 두부 조합이라 부드럽고 칼슘·단백질까지 한 번에 챙길 수 있어요. 육수는 꼭 무염 제품으로 쓰고, 소고기 큐브는 미리 익혀 둔 것을 써요.",
     sourceLabel: "지율핑 영상 레시피 (2026.06)",
     sourceUrl: "https://www.agihanki.com/recipes/youtube/xY1-tRU7Md0"
   },
@@ -963,17 +964,17 @@ const RECIPES = [
     catLabel: "한그릇",
     tool: "전자레인지",
     micro: true,
-    time: "5분",
-    ingredients: ["소고기 다짐육 20g", "당근 20g", "양파 20g", "애호박 20g", "달걀 1개", "밥 80~100g", "참기름 1큰술", "깨 약간"],
+    time: "약 8~10분",
+    ingredients: ["소고기 다짐육 20g", "당근 20g", "양파 20g", "애호박 20g", "달걀 1개", "밥 80~100g", "참기름 1작은술", "깨 약간"],
     steps: [
       "당근·양파·애호박은 잘게 다지고, 소고기는 키친타월로 핏물을 빼요.",
       "전자레인지 용기에 소고기와 다진 채소를 담고 뚜껑을 덮어 1분 30초 돌려요.",
-      "달걀을 풀어 넣고 섞은 뒤 뚜껑을 덮어 2분 더 돌려요.",
+      "달걀을 풀어 넣고 섞은 뒤 뚜껑을 덮어, 달걀이 완전히 익을 때까지 2분 더 돌려요.",
       "고기와 달걀이 속까지 익었는지 확인해요. 덜 익었으면 30초씩 더 돌려요.",
       "익은 재료를 숟가락으로 으깨고 밥을 넣어 비벼요.",
-      "참기름과 깨를 넣고 골고루 섞으면 완성!"
+      "참기름 1작은술과 깨를 넣고 골고루 섞으면 완성!"
     ],
-    tip: "밥을 잘 안 먹는 아기에게 진밥처럼 무르게 만들어 주는 한 그릇이에요. 참기름과 깨는 마지막에 넣어야 고소한 향이 살아 있어요.",
+    tip: "밥을 잘 안 먹는 아기에게 진밥처럼 무르게 만들어 주는 한 그릇이에요. 채소 다지는 시간까지 넣으면 약 8~10분 걸리고, 참기름과 깨는 마지막에 넣어야 고소한 향이 살아 있어요.",
     sourceLabel: "유튜브 육아템검증소 (2026.04)",
     sourceUrl: "https://www.youtube.com/watch?v=pqaKfZ8Gbrc"
   }
@@ -986,13 +987,13 @@ const SLOTS = [
   { key: "d", label: "저녁" }
 ];
 const DEFAULT_PLAN = {
-  "월_b": "pumpkin_risotto", "월_l": "todalkim", "월_d": "tofu_egg_soup",
-  "화_b": "micro_beansprout_rice", "화_l": "beef_fried", "화_d": "pollack_soup",
-  "수_b": "beef_egg_porridge", "수_l": "shrimp_enoki", "수_d": "micro_potato_soup",
-  "목_b": "pork_soup_risotto", "목_l": "potato_carrot", "목_d": "micro_cabbage",
-  "금_b": "beef_egg_porridge", "금_l": "zucchini_risotto", "금_d": "micro_zucchini",
-  "토_b": "veggie_jeon", "토_l": "pork_donggeurang", "토_d": "beef_seaweed_soup",
-  "일_b": "micro_cabbage", "일_l": "todalkim", "일_d": "micro_potato_soup"
+  "월_b": "pumpkin_risotto", "월_l": "todalkim", "월_d": "micro_cabbage",
+  "화_b": "micro_zucchini", "화_l": "potato_carrot", "화_d": "micro_potato_soup",
+  "수_b": "veggie_jeon", "수_l": "zucchini_risotto", "수_d": "tofu_egg_soup",
+  "목_b": "micro_cabbage", "목_l": "beef_egg_porridge", "목_d": "pollack_soup",
+  "금_b": "micro_beansprout_rice", "금_l": "pork_soup_risotto", "금_d": "micro_potato_soup",
+  "토_b": "tofu_egg_soup", "토_l": "beef_fried", "토_d": "pork_donggeurang",
+  "일_b": "micro_zucchini", "일_l": "shrimp_enoki", "일_d": "beef_seaweed_soup"
 };
 
 let currentFilter = "all";
