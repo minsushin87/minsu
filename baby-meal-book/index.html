@@ -789,24 +789,25 @@ const RECIPES = [
     sourceUrl: "https://wanny.life/139"
   },
   {
-    id: "veggie_jeon",
-    allergens: ["달걀", "게", "밀"],
-    emoji: "🥞",
-    title: "크래미 애호박전 (7분 반찬)",
+    id: "eggplant_perilla_side",
+    allergens: [],
+    emoji: "🍆",
+    title: "전자레인지 무염 가지들깨무침",
     cat: "side",
     catLabel: "반찬",
-    tool: "프라이팬",
-    micro: false,
-    time: "7분",
-    ingredients: ["크래미 1개", "애호박 1/4개", "달걀 1개", "쌀가루 1큰술", "현미유 약간"],
+    tool: "전자레인지",
+    micro: true,
+    time: "10분",
+    ingredients: ["가지 130g (약 3끼 분량)", "물 2~3큰술", "들깨가루 1/2큰술", "참기름 1작은술"],
     steps: [
-      "애호박은 얇게 채 썰고 크래미는 잘게 찢어 볼에 담아요.",
-      "달걀 1개와 쌀가루 1큰술을 넣고 잘 섞어 반죽을 만들어요.",
-      "팬에 아기가 한 손으로 쥐고 먹기 좋은 크기로 노릇하게 구워 내면 끝!"
+      "가지를 깨끗이 씻어 양쪽 끝을 잘라내고, 질긴 식감을 씹기 어려운 아기는 껍질을 듬성듬성 벗긴 뒤 도톰하게 썰어요.",
+      "전자레인지 용기에 가지와 물 2~3큰술을 넣고 뚜껑을 덮어 전자레인지에 7~8분 돌려요.",
+      "젓가락으로 찔러 부드럽게 들어가는지 확인하고, 덜 익었으면 30초~1분씩 더 돌려요.",
+      "충분히 식힌 뒤 손으로 가볍게 눌러 물기를 짜고, 들깨가루 1/2큰술과 참기름 1작은술을 넣어 살살 버무리면 끝!"
     ],
-    tip: "밥태기일 때 7분 핑거푸드 반찬으로 딱이에요. 다만 크래미는 나트륨이 높은 가공식품이라 가끔만 주시고, 흰살생선이나 새우살로 바꿔도 좋아요.",
-    sourceLabel: "만개의레시피 하랑맘 (2026.11)",
-    sourceUrl: "https://www.10000recipe.com/recipe/7085919"
+    tip: "완전 무염 전자레인지 반찬이라 10분 만에 약 3끼 분량이 나와요. 가지는 수분이 많아 냉동보다 밀폐용기 냉장 보관(2~3일 내 섭취)을 권장해요.",
+    sourceLabel: "만개의레시피 sawol26 (2026.12)",
+    sourceUrl: "https://www.10000recipe.com/recipe/7087805"
   },
   {
     id: "micro_potato_soup",
@@ -977,6 +978,28 @@ const RECIPES = [
     tip: "밥을 잘 안 먹는 아기에게 진밥처럼 무르게 만들어 주는 한 그릇이에요. 채소 다지는 시간까지 넣으면 약 8~10분 걸리고, 참기름과 깨는 마지막에 넣어야 고소한 향이 살아 있어요.",
     sourceLabel: "유튜브 육아템검증소 (2026.04)",
     sourceUrl: "https://www.youtube.com/watch?v=pqaKfZ8Gbrc"
+  },
+  {
+    id: "pork_cabbage_bowl",
+    allergens: ["돼지고기"],
+    emoji: "🥬",
+    title: "무염 돼지고기 양배추 덮밥",
+    cat: "onebowl",
+    catLabel: "한그릇",
+    tool: "프라이팬",
+    micro: false,
+    time: "15분",
+    ingredients: ["돼지고기 다짐육 50g", "양배추 30g", "애호박 20g", "당근 20g", "올리브유 1작은술", "물 200ml", "감자전분 5g", "밥 90g"],
+    steps: [
+      "양배추·애호박·당근은 아기가 씹기 좋은 크기로 잘게 다지고, 물 200ml에 감자전분 5g을 풀어 전분물을 만들어요.",
+      "팬에 올리브유 1작은술을 두르고 당근·애호박·돼지고기 다짐육을 넣어 고기가 속까지 완전히 익을 때까지 볶아요.",
+      "고기의 붉은 기가 사라지면 양배추를 넣고 숨이 죽을 때까지 함께 볶아요.",
+      "전분물을 잘 저어 부은 뒤 원하는 걸쭉한 농도가 될 때까지 약불에서 끓여요.",
+      "따뜻한 밥 90g 위에 소스를 듬뿍 올리면 완성!"
+    ],
+    tip: "익은 양배추의 단맛과 돼지고기 육즙 덕분에 간을 전혀 하지 않아도 아기가 잘 먹는 무염 덮밥이에요. 원본에는 올리브유 10g을 쓰지만 아기에게는 1작은술로 줄였어요.",
+    sourceLabel: "만개의레시피 혬니냠냠 (2026.09)",
+    sourceUrl: "https://www.10000recipe.com/recipe/7082685"
   }
 ];
 
@@ -988,12 +1011,12 @@ const SLOTS = [
 ];
 const DEFAULT_PLAN = {
   "월_b": "pumpkin_risotto", "월_l": "todalkim", "월_d": "micro_cabbage",
-  "화_b": "micro_zucchini", "화_l": "potato_carrot", "화_d": "micro_potato_soup",
-  "수_b": "veggie_jeon", "수_l": "zucchini_risotto", "수_d": "tofu_egg_soup",
+  "화_b": "micro_zucchini", "화_l": "pork_cabbage_bowl", "화_d": "micro_potato_soup",
+  "수_b": "eggplant_perilla_side", "수_l": "zucchini_risotto", "수_d": "tofu_egg_soup",
   "목_b": "micro_cabbage", "목_l": "beef_egg_porridge", "목_d": "pollack_soup",
   "금_b": "micro_beansprout_rice", "금_l": "pork_soup_risotto", "금_d": "micro_potato_soup",
   "토_b": "tofu_egg_soup", "토_l": "beef_fried", "토_d": "pork_donggeurang",
-  "일_b": "micro_zucchini", "일_l": "shrimp_enoki", "일_d": "beef_seaweed_soup"
+  "일_b": "potato_carrot", "일_l": "shrimp_enoki", "일_d": "beef_seaweed_soup"
 };
 
 let currentFilter = "all";
