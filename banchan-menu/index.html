@@ -702,6 +702,7 @@
       menus: ['시금치국', '새우까스&타르타르', '짜장소스', '맛살버섯죽순볶음', '씨앗오징어젓갈'] }
   ];
 
+  var WD_KR = ['일', '월', '화', '수', '목', '금', '토'];
   var DAY_BY_DATE = {};
   DAYS.forEach(function (d, i) {
     d.idx = i;
@@ -712,7 +713,6 @@
     DAY_BY_DATE[d.date] = d;
   });
 
-  var WD_KR = ['일', '월', '화', '수', '목', '금', '토'];
   var DELIVERY_DATES = DAYS.filter(function (d) { return d.delivery; }).map(function (d) { return d.date; });
 
   var LS_RECV = 'ilchulchan_banchan_received_v1';
