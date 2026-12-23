@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#2E9E6B">
+<title>1월 반찬 식단표 · 일출찬</title>
+<style>
+  :root {
+    --bg: #F2F9F4;
+    --surface: #FFFFFF;
+    --surface-soft: #E9F3EC;
+    --border: #D5E7DA;
+    --text: #1C2B23;
+    --text-muted: #61756A;
+    --mint: #2E9E6B;
+    --mint-dark: #1E7A52;
+    --mint-deep: #145436;
+    --mint-soft: #DBF2E4;
+    --mint-border: #A9DCC0;
+    --orange: #E07B2E;
+    --orange-soft: #FDEFD9;
+    --blue-soft: #E4EEFB;
+    --blue: #2C66B8;
+    --gray-bg: #F0F2F1;
+    --gray-text: #8A9690;
+    --today: #E2643C;
+    --shadow: 0 4px 16px rgba(22, 60, 42, 0.06);
+    --feat-grad: linear-gradient(135deg, #1F8A5C 0%, #2FA56B 100%);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0F1713;
+      --surface: #18231D;
+      --surface-soft: #213028;
+      --border: #2E4036;
+      --text: #EAF3EE;
+      --text-muted: #93A79B;
+      --mint: #4CC38A;
+      --mint-dark: #6FD6A4;
+      --mint-deep: #8CE2B8;
+      --mint-soft: #1A3126;
+      --mint-border: #2C5A43;
+      --orange: #F0A05A;
+      --orange-soft: #3A2A17;
+      --blue-soft: #1B2C44;
+      --blue: #8CB8F0;
+      --gray-bg: #1C2521;
+      --gray-text: #8B9A92;
+      --today: #FF8A5C;
+      --shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+      --feat-grad: linear-gradient(135deg, #145738 0%, #1E7E56 100%);
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
+  button, input { font-family: inherit; }
+  .wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 18px 14px calc(30px + env(safe-area-inset-bottom));
+  }
+
+  /* ── Header ── */
+  .top-head { margin-bottom: 12px; }
+  h1 {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .subtitle {
+    margin: 3px 0 0;
+    font-size: 0.84rem;
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 12px 0 8px;
+  }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    white-space: nowrap;
+    border: 1px solid transparent;
+  }
+  .pill-del { background: var(--mint-soft); color: var(--mint-dark); border-color: var(--mint-border); }
+  .pill-ex { background: var(--gray-bg); color: var(--text-muted); border-color: var(--border); }
+  .pill-price { background: var(--surface); color: var(--text); border-color: var(--border); }
+  .pill-total { background: var(--mint-dark); color: #FFFFFF; }
+  @media (prefers-color-scheme: dark) { .pill-total { color: #0E1B14; } }
+  .change-note {
+    margin: 0 0 14px;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+  }
+
+  /* ── Today / Next feature card ── */
+  .feature {
+    background: var(--feat-grad);
+    color: #FFFFFF;
+    border-radius: 20px;
+    padding: 16px 16px 15px;
+    box-shadow: 0 8px 22px rgba(24, 110, 72, 0.22);
+    margin-bottom: 14px;
+  }
+  .feat-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .feat-eyebrow {
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    opacity: 0.92;
+  }
+  .dday {
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 999px;
+    padding: 3px 11px;
+    font-size: 0.76rem;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+  .feat-date {
+    margin: 5px 0 11px;
+    font-size: 1.32rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .feat-menus {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .feat-menu {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    background: rgba(255, 255, 255, 0.14);
+    border-radius: 11px;
+    padding: 8px 11px;
+    font-size: 0.94rem;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+  .feat-menu .fm-idx {
+    font-size: 0.72rem;
+    font-weight: 700;
+    opacity: 0.75;
+    min-width: 12px;
+  }
+  .feat-menu.main {
+    background: #FFFFFF;
+    color: var(--mint-deep);
+    font-size: 1.08rem;
+    font-weight: 800;
+    padding: 10px 11px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.10);
+  }
+  @media (prefers-color-scheme: dark) { .feat-menu.main { background: #F1FBF5; color: #0E4A2F; } }
+  .main-chip {
+    font-size: 0.62rem;
+    font-weight: 800;
+    background: var(--mint);
+    color: #FFFFFF;
+    border-radius: 999px;
+    padding: 1px 7px;
+    letter-spacing: 0.02em;
+  }
+  @media (prefers-color-scheme: dark) { .main-chip { background: #1E7A52; color: #FFFFFF; } }
+  .feat-menu.main .tag-cond { background: #FCE4C8; color: #B35E12; border-color: #EDC496; }
+  .feat-menu.main .tag-kit { background: #DCE9FA; color: #24579E; border-color: #B7D0F2; }
+  .feat-menu:not(.main) .tag-cond { background: rgba(255, 255, 255, 0.9); color: #B35E12; border-color: transparent; }
+  .feat-menu:not(.main) .tag-kit { background: rgba(255, 255, 255, 0.9); color: #24579E; border-color: transparent; }
+  .feat-sub {
+    margin: 11px 0 0;
+    font-size: 0.76rem;
+    opacity: 0.9;
+    line-height: 1.45;
+  }
+
+  /* ── Tags ── */
+  .tag {
+    display: inline-block;
+    font-size: 0.64rem;
+    font-weight: 700;
+    line-height: 1.35;
+    padding: 1px 6px;
+    border-radius: 6px;
+    border: 1px solid transparent;
+    vertical-align: 1px;
+    white-space: nowrap;
+  }
+  .tag-cond { background: var(--orange-soft); color: #C2681B; border-color: rgba(224, 123, 46, 0.35); }
+  .tag-kit { background: var(--blue-soft); color: var(--blue); border-color: rgba(44, 102, 184, 0.3); }
+  @media (prefers-color-scheme: dark) { .tag-cond { color: #F5B37A; } }
+
+  /* ── Search ── */
+  .search-row { position: relative; margin-bottom: 10px; }
+  .search-icon {
+    position: absolute; left: 13px; top: 50%; transform: translateY(-50%);
+    font-size: 0.9rem; color: var(--text-muted); pointer-events: none;
+  }
+  .search-input {
+    width: 100%;
+    padding: 11px 40px 11px 36px;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 0.92rem;
+    outline: none;
+    box-shadow: var(--shadow);
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  .search-input::-webkit-search-cancel-button { display: none; }
+  .search-input:focus { border-color: var(--mint); }
+  .search-clear {
+    position: absolute; right: 7px; top: 50%; transform: translateY(-50%);
+    width: 30px; height: 30px;
+    border: none; border-radius: 999px;
+    background: var(--surface-soft);
+    color: var(--text-muted);
+    font-size: 0.82rem; font-weight: 700;
+    cursor: pointer;
+    display: none;
+    align-items: center; justify-content: center;
+  }
+  .search-clear.show { display: inline-flex; }
+
+  /* ── Tabs ── */
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+    background: var(--surface-soft);
+    padding: 4px;
+    border-radius: 14px;
+    margin-bottom: 14px;
+  }
+  .tab-btn {
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 0.82rem;
+    font-weight: 700;
+    padding: 9px 4px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    line-height: 1.25;
+    white-space: nowrap;
+  }
+  .tab-btn.active {
+    background: var(--surface);
+    color: var(--mint-dark);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.07);
+  }
+  .view[hidden] { display: none; }
+
+  /* ── Calendar ── */
+  .cal-weekdays {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 6px;
+    margin-bottom: 5px;
+  }
+  .cal-weekdays span {
+    text-align: center;
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+  .cal-weekdays span:last-child { color: var(--today); }
+  .cal-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .cal-cell {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 3px;
+    min-height: 84px;
+    padding: 6px 5px 6px;
+    border-radius: 12px;
+    border: 1px solid transparent;
+    text-align: left;
+    cursor: pointer;
+    background: var(--mint-soft);
+    color: var(--mint-deep);
+    font-size: 0.66rem;
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+  }
+  .cal-cell:active { transform: scale(0.97); }
+  .cal-cell.delivery { border-color: var(--mint-border); }
+  .cal-cell.excluded {
+    background: var(--gray-bg);
+    color: var(--gray-text);
+    border-color: var(--border);
+  }
+  .cal-cell.out {
+    background: transparent;
+    border: 1px dashed var(--border);
+    cursor: default;
+    pointer-events: none;
+    color: var(--text-muted);
+    opacity: 0.45;
+  }
+  .cal-cell.today { outline: 2px solid var(--today); outline-offset: 1px; }
+  .cal-cell.selected { box-shadow: 0 0 0 2px var(--mint-dark) inset; border-color: var(--mint-dark); }
+  .cal-cell.excluded.selected { box-shadow: 0 0 0 2px var(--gray-text) inset; border-color: var(--gray-text); }
+  .cal-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2px;
+  }
+  .cal-date { font-size: 0.76rem; font-weight: 800; letter-spacing: -0.01em; }
+  .cal-check {
+    width: 15px; height: 15px;
+    border-radius: 999px;
+    background: var(--mint-dark);
+    color: #FFFFFF;
+    font-size: 0.58rem;
+    font-weight: 800;
+    display: inline-flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  @media (prefers-color-scheme: dark) { .cal-check { color: #0E1B14; } }
+  .cal-main {
+    font-size: 0.66rem;
+    font-weight: 700;
+    line-height: 1.28;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+  .cal-cell.excluded .cal-main { font-weight: 500; font-size: 0.64rem; }
+  .cal-foot {
+    margin-top: auto;
+    font-size: 0.58rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    opacity: 0.85;
+  }
+  .cal-cell.delivery .cal-foot { color: var(--mint-dark); }
+  .cal-cell.excluded .cal-foot { color: var(--gray-text); }
+  .cal-today-tag {
+    position: absolute;
+    top: -8px; right: 4px;
+    background: var(--today);
+    color: #FFFFFF;
+    font-size: 0.54rem;
+    font-weight: 800;
+    padding: 1px 5px;
+    border-radius: 999px;
+    letter-spacing: 0.02em;
+  }
+
+  /* ── Detail panel ── */
+  .detail {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 14px;
+    margin-top: 12px;
+    box-shadow: var(--shadow);
+  }
+  .detail.excluded { background: var(--surface); }
+  .detail-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .detail-date { font-size: 1.08rem; font-weight: 800; letter-spacing: -0.02em; }
+  .detail-meta { font-size: 0.76rem; color: var(--text-muted); margin-top: 2px; }
+  .status-badge {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 800;
+    padding: 3px 9px;
+    border-radius: 999px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .status-badge.delivery { background: var(--mint-soft); color: var(--mint-dark); border: 1px solid var(--mint-border); }
+  .status-badge.excluded { background: var(--gray-bg); color: var(--text-muted); border: 1px solid var(--border); }
+  .reason-line {
+    font-size: 0.8rem;
+    color: var(--text);
+    background: var(--gray-bg);
+    border-radius: 10px;
+    padding: 8px 10px;
+    margin-bottom: 10px;
+  }
+  .section-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 0.04em;
+    margin: 10px 0 5px;
+  }
+  .menu-list { list-style: none; margin: 0; padding: 0; }
+  .menu-list li {
+    display: flex;
+    align-items: baseline;
+    gap: 7px;
+    padding: 7px 2px;
+    border-bottom: 1px dashed var(--border);
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+  .menu-list li:last-child { border-bottom: none; }
+  .menu-list li.main { font-weight: 800; font-size: 1.02rem; }
+  .menu-list.muted li { color: var(--text-muted); font-size: 0.88rem; font-weight: 500; }
+  .ml-dot {
+    width: 6px; height: 6px; border-radius: 999px;
+    background: var(--mint-border);
+    flex-shrink: 0;
+    transform: translateY(-1px);
+  }
+  .menu-list li.main .ml-dot { background: var(--mint-dark); width: 7px; height: 7px; }
+  .ml-name { flex: 1 1 auto; min-width: 0; }
+  .ml-name mark {
+    background: #FFE9A8;
+    color: #5A4200;
+    border-radius: 4px;
+    padding: 0 2px;
+  }
+  @media (prefers-color-scheme: dark) { .ml-name mark { background: #6B5312; color: #FFE9A8; } }
+  .dc-foot {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+  }
+  .recv-btn {
+    border: 1px solid var(--border);
+    background: var(--surface-soft);
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 8px 13px;
+    border-radius: 10px;
+    cursor: pointer;
+    min-height: 38px;
+  }
+  .recv-btn.on {
+    background: var(--mint);
+    border-color: var(--mint);
+    color: #FFFFFF;
+  }
+  @media (prefers-color-scheme: dark) { .recv-btn.on { color: #0E1B14; } }
+  .tiny-note { font-size: 0.68rem; color: var(--text-muted); }
+  .memo-box { margin-top: 10px; }
+  .memo-label { font-size: 0.74rem; font-weight: 700; color: var(--text-muted); margin-bottom: 5px; display: block; }
+  .memo-input {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface-soft);
+    color: var(--text);
+    font-size: 0.9rem;
+    outline: none;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  .memo-input:focus { border-color: var(--mint); background: var(--surface); }
+
+  /* ── Weekly list ── */
+  .filter-row {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+  .filter-btn {
+    flex: 1 1 0;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-muted);
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 8px 4px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .filter-btn.active { background: var(--mint-dark); border-color: var(--mint-dark); color: #FFFFFF; }
+  @media (prefers-color-scheme: dark) { .filter-btn.active { color: #0E1B14; } }
+  .week-block { margin-bottom: 16px; }
+  .week-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 7px;
+    padding: 0 2px;
+  }
+  .week-title { font-size: 0.94rem; font-weight: 800; letter-spacing: -0.01em; }
+  .week-sub { font-size: 0.72rem; color: var(--text-muted); }
+  .day-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 12px 13px 10px;
+    margin-bottom: 9px;
+    box-shadow: var(--shadow);
+  }
+  .day-card.excluded { background: var(--surface); border-style: dashed; }
+  .dc-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .dc-date-wrap { display: flex; align-items: baseline; gap: 6px; }
+  .dc-date { font-size: 1.12rem; font-weight: 800; letter-spacing: -0.02em; }
+  .dc-wd { font-size: 0.78rem; font-weight: 700; color: var(--text-muted); }
+  .dc-head-right { display: flex; align-items: center; gap: 6px; }
+  .dc-reason {
+    font-size: 0.8rem;
+    color: var(--text);
+    background: var(--gray-bg);
+    border-radius: 9px;
+    padding: 6px 10px;
+    margin-bottom: 6px;
+  }
+  .dc-orig-label { font-size: 0.68rem; font-weight: 700; color: var(--text-muted); margin: 4px 0 2px; letter-spacing: 0.03em; }
+  .empty-state {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.88rem;
+    padding: 30px 10px;
+  }
+
+  /* ── Footer ── */
+  footer {
+    margin-top: 22px;
+    text-align: center;
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+  @media (max-width: 360px) {
+    h1 { font-size: 1.36rem; }
+    .cal-cell { min-height: 78px; padding: 5px 4px; }
+    .cal-main { font-size: 0.62rem; }
+    .tab-btn { font-size: 0.76rem; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top-head">
+    <h1>🍱 1월 반찬 식단표</h1>
+    <p class="subtitle">일출찬 · 총 14일 배송 (7일 제외)</p>
+  </header>
+
+  <div class="badges" aria-label="요약">
+    <span class="pill pill-del">배송 14일</span>
+    <span class="pill pill-ex">제외 7일</span>
+    <span class="pill pill-price">1회 13,000원</span>
+    <span class="pill pill-total">합계 182,000원</span>
+  </div>
+  <p class="change-note">🕐 주문 변경은 평일 기준 2일 전 13:00까지</p>
+
+  <section class="feature" id="featureCard" aria-live="polite"></section>
+
+  <div class="search-row">
+    <span class="search-icon" aria-hidden="true">🔍</span>
+    <input class="search-input" id="searchInput" type="search" inputmode="search" autocomplete="off"
+           placeholder="메뉴 검색 (예: 제육, 소불고기, 미역국)" aria-label="메뉴 검색">
+    <button class="search-clear" id="searchClear" type="button" aria-label="검색어 지우기">✕</button>
+  </div>
+
+  <nav class="tabs" role="tablist" aria-label="보기 전환">
+    <button class="tab-btn active" id="tab-calendar" type="button" role="tab" aria-selected="true" data-tab="calendar">📅 달력 보기</button>
+    <button class="tab-btn" id="tab-week" type="button" role="tab" aria-selected="false" data-tab="week">📋 주간 리스트</button>
+    <button class="tab-btn" id="tab-excluded" type="button" role="tab" aria-selected="false" data-tab="excluded">🍳 직접 챙기는 날</button>
+  </nav>
+
+  <main>
+    <section class="view" id="view-calendar" role="tabpanel" aria-labelledby="tab-calendar">
+      <div class="cal-weekdays" aria-hidden="true">
+        <span>월</span><span>화</span><span>수</span><span>목</span><span>금</span>
+      </div>
+      <div class="cal-grid" id="calGrid"></div>
+      <div class="detail" id="calDetail"></div>
+    </section>
+
+    <section class="view" id="view-week" role="tabpanel" aria-labelledby="tab-week" hidden>
+      <div class="filter-row" id="filterRow">
+        <button class="filter-btn active" type="button" data-filter="all">전체 21일</button>
+        <button class="filter-btn" type="button" data-filter="delivery">배송 14일</button>
+        <button class="filter-btn" type="button" data-filter="excluded">제외 7일</button>
+      </div>
+      <div id="weekList"></div>
+    </section>
+
+    <section class="view" id="view-excluded" role="tabpanel" aria-labelledby="tab-excluded" hidden>
+      <p class="change-note" style="margin-bottom:10px">제외한 7일은 직접 챙기는 날이에요. 한 줄 메모는 이 기기에만 저장돼요.</p>
+      <div id="excludedList"></div>
+    </section>
+
+    <section class="view" id="view-search" hidden>
+      <div id="searchHead" class="week-head"></div>
+      <div id="searchList"></div>
+    </section>
+  </main>
+
+  <footer>
+    일출찬 1월 반찬 식단표 · 배송 14일 / 제외 7일<br>
+    체크·메모는 이 기기에만 저장돼요.
+  </footer>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ── 2027년 1월 일출찬 반찬 데이터 (배송 14일 + 제외 7일 = 21일) ── */
+  var DAYS = [
+    { date: '2027-01-01', week: 1, delivery: true,
+      menus: ['물만두떡국', '순살닭찜', '미트볼조림', '감자크로켓', '무말랭이무침'] },
+    { date: '2027-01-04', week: 2, delivery: true,
+      menus: ['맑은버섯순두부탕', '제육김치볶음', '고기완자조림', '오이부추무침', '연근견과류조림'] },
+    { date: '2027-01-05', week: 2, delivery: true,
+      menus: ['근대국', '순살닭강정', '비엔나케찹조림', '꽃맛살샐러드', '콘치즈'] },
+    { date: '2027-01-06', week: 2, delivery: false, reason: '메인 고기 없음',
+      menus: ['육개장', '생선까스&타르타르', '어묵굴소스볶음', '푸실리샐러드', '매콤콩나물무침'] },
+    { date: '2027-01-07', week: 2, delivery: true,
+      menus: ['버섯된장찌개', '훈제오리아채볶음', '깍두기김치볶음밥kit', '미니돈까스', '견과류콩조림'] },
+    { date: '2027-01-08', week: 2, delivery: true,
+      menus: ['매콤콩나물국', '소불고기(반조리)', '스파게티', '미역줄기볶음', '건새우마늘쫑볶음'] },
+    { date: '2027-01-11', week: 3, delivery: true,
+      menus: ['북어채국', '닭갈비(반조리)', '유니짜장', '만두카츠', '매콤진미채무침'] },
+    { date: '2027-01-12', week: 3, delivery: true,
+      menus: ['미역국', '제육고추장볶음(반조리)', '메추리알장조림', '도라지오이무침', '멸치크랜베리볶음'] },
+    { date: '2027-01-13', week: 3, delivery: false, reason: '저단가 구성',
+      menus: ['팽이버섯계란국', '돈까스', '참치김치볶음', '마카로니샐러드', '명엽채무침'] },
+    { date: '2027-01-14', week: 3, delivery: false, reason: '메인 고기 없음',
+      menus: ['배추국', '오징어볶음', '두부조림', '단호박샐러드', '양념깻잎지'] },
+    { date: '2027-01-15', week: 3, delivery: true,
+      menus: ['닭개장', '매콤제육떡찜', '비엔나케찹조림', '김치전병', '건파래볶음'] },
+    { date: '2027-01-18', week: 4, delivery: true,
+      menus: ['들깨미역국', '제육불고기(반조리)', '고기경단케찹조림', '건새우무나물', '우엉조림'] },
+    { date: '2027-01-19', week: 4, delivery: true,
+      menus: ['부대찌개', '순살닭볶음탕', '볼어묵볶음', '고사리나물', '무말랭이무침'] },
+    { date: '2027-01-20', week: 4, delivery: true,
+      menus: ['얼갈이국', '치즈함박스테이크', '마파두부', '스팸김치볶음', '무생채'] },
+    { date: '2027-01-21', week: 4, delivery: true,
+      menus: ['소고기무국', '제육고추장볶음(반조리)', '잡채어묵강정', '올방개묵&소스', '고추장멸치볶음'] },
+    { date: '2027-01-22', week: 4, delivery: false, reason: '가공육·밑반찬 위주',
+      menus: ['제육김치찌개', '카레소스', '치킨너겟', '멕시칸크레미샐러드', '매콤고추지무침'] },
+    { date: '2027-01-25', week: 5, delivery: false, reason: '저단가 구성',
+      menus: ['된장찌개', '멘치까스', '계란조림', '스틱두부강정', '오이부추무침'] },
+    { date: '2027-01-26', week: 5, delivery: false, reason: '기성품 위주',
+      menus: ['어묵국', '모짜치즈함박', '참치김치볶음', '파래김구이', '아귀채무침'] },
+    { date: '2027-01-27', week: 5, delivery: true,
+      menus: ['미역국', '소불고기(반조리)', '두부매콤조림', '맛살감자샐러드', '모닝빵&딸기잼'] },
+    { date: '2027-01-28', week: 5, delivery: true,
+      menus: ['매콤순두부찌개', '치킨까스', '후랑크그린빈스볶음', '마늘쫑무침', '멸치크랜베리볶음'] },
+    { date: '2027-01-29', week: 5, delivery: false, reason: '튀김+소스 위주',
+      menus: ['시금치국', '새우까스&타르타르', '짜장소스', '맛살버섯죽순볶음', '씨앗오징어젓갈'] }
+  ];
+
+  var DAY_BY_DATE = {};
+  DAYS.forEach(function (d, i) {
+    d.idx = i;
+    d.parts = d.date.split('-').map(Number);
+    d.month = d.parts[1];
+    d.day = d.parts[2];
+    d.wd = weekdayOf(d.date);
+    DAY_BY_DATE[d.date] = d;
+  });
+
+  var WD_KR = ['일', '월', '화', '수', '목', '금', '토'];
+  var DELIVERY_DATES = DAYS.filter(function (d) { return d.delivery; }).map(function (d) { return d.date; });
+
+  var LS_RECV = 'ilchulchan_banchan_received_v1';
+  var LS_MEMO = 'ilchulchan_banchan_memo_v1';
+
+  var state = {
+    tab: 'calendar',
+    filter: 'all',
+    selected: null,
+    query: '',
+    received: loadObj(LS_RECV),
+    memo: loadObj(LS_MEMO)
+  };
+
+  /* ── Helpers ── */
+  function loadObj(key) {
+    try {
+      var raw = localStorage.getItem(key);
+      var o = raw ? JSON.parse(raw) : {};
+      return (o && typeof o === 'object') ? o : {};
+    } catch (e) { return {}; }
+  }
+  function saveObj(key, obj) {
+    try { localStorage.setItem(key, JSON.stringify(obj)); } catch (e) {}
+  }
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function parseMenu(raw) {
+    var name = raw, tags = [];
+    if (name.indexOf('(반조리)') !== -1) {
+      tags.push({ label: '반조리', cls: 'tag-cond' });
+      name = name.replace('(반조리)', '').trim();
+    }
+    if (/kit$/i.test(name)) {
+      tags.push({ label: '키트', cls: 'tag-kit' });
+      name = name.replace(/kit$/i, '').trim();
+    }
+    return { raw: raw, name: name, tags: tags };
+  }
+  function weekdayOf(dateStr) {
+    var p = dateStr.split('-').map(Number);
+    return WD_KR[new Date(Date.UTC(p[0], p[1] - 1, p[2])).getUTCDay()];
+  }
+  function dayOfMonth(dateStr) {
+    var p = dateStr.split('-').map(Number);
+    return p[2];
+  }
+  function formatDate(dateStr) {
+    var d = DAY_BY_DATE[dateStr];
+    var p = d ? [d.month, d.day, d.wd] : (function () {
+      var a = dateStr.split('-').map(Number);
+      return [a[1], a[2], weekdayOf(dateStr)];
+    })();
+    return p[0] + '월 ' + p[1] + '일 (' + p[2] + ')';
+  }
+  function formatShort(dateStr) {
+    var d = DAY_BY_DATE[dateStr];
+    if (d) return d.month + '/' + d.day;
+    return dayOfMonth(dateStr) + '';
+  }
+  function todayKST() {
+    try {
+      var fmt = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' });
+      var parts = {};
+      fmt.formatToParts(new Date()).forEach(function (p) { parts[p.type] = p.value; });
+      return parts.year + '-' + parts.month + '-' + parts.day;
+    } catch (e) {
+      var now = new Date(Date.now() + 9 * 3600000);
+      var m = now.getUTCMonth() + 1, dd = now.getUTCDate();
+      return now.getUTCFullYear() + '-' + (m < 10 ? '0' : '') + m + '-' + (dd < 10 ? '0' : '') + dd;
+    }
+  }
+  function utcMs(dateStr) {
+    var p = dateStr.split('-').map(Number);
+    return Date.UTC(p[0], p[1] - 1, p[2]);
+  }
+  function diffDays(fromStr, toStr) {
+    return Math.round((utcMs(toStr) - utcMs(fromStr)) / 86400000);
+  }
+  function highlight(text, q) {
+    if (!q) return esc(text);
+    var lower = text.toLowerCase(), ql = q.toLowerCase();
+    var out = '', i = 0;
+    while (true) {
+      var pos = lower.indexOf(ql, i);
+      if (pos === -1) { out += esc(text.slice(i)); break; }
+      out += esc(text.slice(i, pos)) + '<mark>' + esc(text.slice(pos, pos + q.length)) + '</mark>';
+      i = pos + q.length;
+      if (q.length === 0) break;
+    }
+    return out;
+  }
+  function tagHTML(tags) {
+    return tags.map(function (t) { return ' <span class="tag ' + t.cls + '">' + esc(t.label) + '</span>'; }).join('');
+  }
+  function menuMatches(raw, q) {
+    return raw.toLowerCase().indexOf(q.toLowerCase()) !== -1;
+  }
+  function daySearchMatch(day, q) {
+    if (!q) return false;
+    for (var i = 0; i < day.menus.length; i++) {
+      if (menuMatches(day.menus[i], q)) return true;
+    }
+    if (!day.delivery && day.reason && menuMatches(day.reason, q)) return true;
+    return false;
+  }
+
+  /* ── Feature card (today / next delivery) ── */
+  function computeFeature() {
+    var today = todayKST();
+    var target, kind;
+    if (DELIVERY_DATES.indexOf(today) !== -1) {
+      target = today; kind = 'today';
+    } else {
+      var next = null;
+      for (var i = 0; i < DELIVERY_DATES.length; i++) {
+        if (DELIVERY_DATES[i] > today) { next = DELIVERY_DATES[i]; break; }
+      }
+      if (next) { target = next; kind = 'next'; }
+      else { target = DELIVERY_DATES[DELIVERY_DATES.length - 1]; kind = 'last'; }
+    }
+    return { today: today, target: target, kind: kind, diff: diffDays(today, target) };
+  }
+
+  function renderFeature() {
+    var f = computeFeature();
+    state.featureTarget = f.target;
+    var day = DAY_BY_DATE[f.target];
+    var eb = { today: '오늘의 반찬', next: '다음 반찬', last: '마지막 배송 반찬' }[f.kind];
+    var ddayText = f.kind === 'today' ? '오늘 · D-DAY' : (f.kind === 'next' ? 'D-' + f.diff : '종료');
+
+    var menusHTML = day.menus.map(function (raw, i) {
+      var m = parseMenu(raw);
+      return '<div class="feat-menu' + (i === 1 ? ' main' : '') + '">' +
+        '<span class="fm-idx">' + (i + 1) + '</span>' +
+        '<span>' + esc(m.name) + '</span>' +
+        (m.tags.length ? tagHTML(m.tags) : '') +
+        (i === 1 ? ' <span class="main-chip">메인</span>' : '') +
+        '</div>';
+    }).join('');
+
+    var sub = '';
+    var todayDay = DAY_BY_DATE[f.today];
+    if (f.kind === 'today') {
+      sub = '오늘 도착하는 반찬이에요. 맛있게 드세요!';
+    } else if (f.kind === 'next') {
+      if (todayDay && !todayDay.delivery) {
+        sub = '오늘(' + formatDate(f.today) + ')은 제외일이에요. 다음 배송은 ' + formatDate(f.target) + ' · ' + f.diff + '일 남았어요.';
+      } else if (f.today < '2027-01-01') {
+        sub = formatDate(f.target) + ' 첫 배송까지 ' + f.diff + '일 남았어요.';
+      } else {
+        sub = formatDate(f.target) + ' 배송까지 ' + f.diff + '일 남았어요.';
+      }
+    } else {
+      sub = '1월 배송 일정이 모두 끝났어요.';
+    }
+
+    document.getElementById('featureCard').innerHTML =
+      '<div class="feat-head">' +
+        '<span class="feat-eyebrow">' + esc(eb) + '</span>' +
+        '<span class="dday">' + esc(ddayText) + '</span>' +
+      '</div>' +
+      '<div class="feat-date">' + esc(formatDate(f.target)) + '</div>' +
+      '<div class="feat-menus">' + menusHTML + '</div>' +
+      '<p class="feat-sub">' + esc(sub) + '</p>';
+  }
+
+  /* ── Calendar ── */
+  function calendarCells() {
+    // 2027-01-01 is Friday. Start from Monday of that week (2026-12-28).
+    var firstMs = Date.UTC(2027, 0, 1);
+    var dow = new Date(firstMs).getUTCDay(); // 5=Fri
+    var mondayOffset = (dow + 6) % 7; // 4
+    var startMs = firstMs - mondayOffset * 86400000;
+    var cells = [];
+    for (var w = 0; w < 5; w++) {
+      for (var k = 0; k < 5; k++) {
+        var ms = startMs + (w * 7 + k) * 86400000;
+        var dt = new Date(ms);
+        var y = dt.getUTCFullYear(), m = dt.getUTCMonth() + 1, d = dt.getUTCDate();
+        var ds = y + '-' + (m < 10 ? '0' : '') + m + '-' + (d < 10 ? '0' : '') + d;
+        cells.push({ date: ds, inMonth: (m === 1), day: d });
+      }
+    }
+    return cells;
+  }
+
+  function renderGrid() {
+    var grid = document.getElementById('calGrid');
+    var today = todayKST();
+    var cells = calendarCells();
+    var html = cells.map(function (c) {
+      if (!c.inMonth) {
+        return '<div class="cal-cell out" aria-hidden="true"><span class="cal-top"><span class="cal-date">' + c.day + '</span></span></div>';
+      }
+      var day = DAY_BY_DATE[c.date];
+      if (!day) return '';
+      var cls = ['cal-cell', day.delivery ? 'delivery' : 'excluded'];
+      if (c.date === today) cls.push('today');
+      if (c.date === state.selected) cls.push('selected');
+      var mainName = parseMenu(day.menus[1]).name;
+      var isRecv = !!state.received[c.date];
+      var inner = '<span class="cal-top"><span class="cal-date">' + c.day + '일</span>' +
+        (isRecv && day.delivery ? '<span class="cal-check">✓</span>' : '') + '</span>';
+      if (day.delivery) {
+        inner += '<span class="cal-main">' + esc(mainName) + '</span><span class="cal-foot">배송</span>';
+      } else {
+        inner += '<span class="cal-main">직접 챙김</span><span class="cal-foot">제외</span>';
+      }
+      if (c.date === today) inner += '<span class="cal-today-tag">오늘</span>';
+      return '<button type="button" class="' + cls.join(' ') + '" data-select-day="' + c.date + '" aria-label="' + esc(formatDate(c.date)) + (day.delivery ? ' 배송' : ' 제외') + '">' + inner + '</button>';
+    }).join('');
+    grid.innerHTML = html;
+  }
+
+  function renderDetail() {
+    var el = document.getElementById('calDetail');
+    var date = state.selected;
+    var day = DAY_BY_DATE[date];
+    if (!day) { el.innerHTML = ''; return; }
+    var today = todayKST();
+    var diff = diffDays(today, date);
+    var meta = [];
+    if (day.delivery) {
+      meta.push('배송일 · 5가지 반찬');
+      if (diff > 0) meta.push('D-' + diff);
+      else if (diff === 0) meta.push('오늘 · D-DAY');
+      else meta.push(diff * -1 + '일 전');
+      if (state.received[date]) meta.push('수령 완료 ✓');
+    } else {
+      meta.push('제외일 · 직접 챙기는 날');
+      if (diff === 0) meta.push('오늘');
+    }
+    var menusHTML = day.menus.map(function (raw, i) {
+      var m = parseMenu(raw);
+      var cls = i === 1 ? ' class="main"' : '';
+      return '<li' + cls + '><span class="ml-dot"></span><span class="ml-name">' + esc(m.name) + tagHTML(m.tags) +
+        (i === 1 ? ' <span class="main-chip">메인</span>' : '') + '</span></li>';
+    }).join('');
+
+    var html = '<div class="detail-head">' +
+      '<div>' +
+        '<div class="detail-date">' + esc(formatDate(date)) + '</div>' +
+        '<div class="detail-meta">' + esc(meta.join(' · ')) + '</div>' +
+      '</div>' +
+      '<span class="status-badge ' + (day.delivery ? 'delivery' : 'excluded') + '">' + (day.delivery ? '배송일' : '제외 · 직접 챙기는 날') + '</span>' +
+    '</div>';
+
+    if (day.delivery) {
+      html += '<ul class="menu-list">' + menusHTML + '</ul>' +
+        '<div class="dc-foot">' +
+          '<button type="button" class="recv-btn' + (state.received[date] ? ' on' : '') + '" data-action="toggle-received" data-date="' + date + '">' +
+            (state.received[date] ? '✓ 수령 완료' : '수령 완료 체크') +
+          '</button>' +
+          '<span class="tiny-note">이 기기에만 저장</span>' +
+        '</div>';
+    } else {
+      html += '<div class="reason-line">제외 사유 · ' + esc(day.reason) + '</div>' +
+        '<div class="section-label">원래 받았을 메뉴 (제외일)</div>' +
+        '<ul class="menu-list muted">' + menusHTML + '</ul>' +
+        '<div class="memo-box">' +
+          '<label class="memo-label" for="memoCal">🍳 저녁 한 줄 메모 · 직접 챙기는 날</label>' +
+          '<input class="memo-input" id="memoCal" type="text" data-memo="' + date + '" placeholder="예: 김치찌개 끓이기 + 계란말이" value="' + esc(state.memo[date] || '') + '">' +
+          '<div class="tiny-note" style="margin-top:5px">이 기기에만 저장</div>' +
+        '</div>';
+    }
+    el.innerHTML = html;
+  }
+
+  /* ── Day card (weekly / excluded / search) ── */
+  function dayCardHTML(day, opts) {
+    opts = opts || {};
+    var q = opts.query || '';
+    var date = day.date;
+    var isRecv = !!state.received[date];
+    var menusHTML = day.menus.map(function (raw, i) {
+      var m = parseMenu(raw);
+      var cls = i === 1 ? ' class="main"' : '';
+      var matched = q && menuMatches(raw, q);
+      return '<li' + cls + (q && !matched ? ' style="opacity:.55"' : '') + '>' +
+        '<span class="ml-dot"></span><span class="ml-name">' + highlight(m.name, q) + tagHTML(m.tags) +
+        (i === 1 ? ' <span class="main-chip">메인</span>' : '') + '</span></li>';
+    }).join('');
+
+    var html = '<article class="day-card' + (day.delivery ? '' : ' excluded') + '" data-date="' + date + '">' +
+      '<div class="dc-head">' +
+        '<div class="dc-date-wrap"><span class="dc-date">' + formatShort(date) + '</span><span class="dc-wd">' + day.wd + '요일</span></div>' +
+        '<div class="dc-head-right">' +
+          (day.delivery
+            ? '<span class="status-badge delivery">배송일</span>'
+            : '<span class="status-badge excluded">제외</span>') +
+        '</div>' +
+      '</div>';
+
+    if (!day.delivery) {
+      html += '<div class="dc-reason">제외 사유 · ' + esc(day.reason) + ' · <strong>직접 챙기는 날</strong></div>' +
+        '<div class="dc-orig-label">원래 메뉴</div>';
+    }
+    html += '<ul class="menu-list' + (day.delivery ? '' : ' muted') + '">' + menusHTML + '</ul>';
+
+    if (day.delivery) {
+      html += '<div class="dc-foot">' +
+        '<button type="button" class="recv-btn' + (isRecv ? ' on' : '') + '" data-action="toggle-received" data-date="' + date + '">' +
+          (isRecv ? '✓ 수령 완료' : '수령 완료') +
+        '</button>' +
+        '<span class="tiny-note">이 기기에만 저장</span>' +
+      '</div>';
+    } else if (opts.memo) {
+      html += '<div class="memo-box">' +
+        '<label class="memo-label" for="memo-' + date + '">🍳 한 줄 메모</label>' +
+        '<input class="memo-input" id="memo-' + date + '" type="text" data-memo="' + date + '" placeholder="예: 저녁은 김치찌개 + 계란말이" value="' + esc(state.memo[date] || '') + '">' +
+      '</div>';
+    }
+    html += '</article>';
+    return html;
+  }
+
+  function renderWeek() {
+    var container = document.getElementById('weekList');
+    var weekLabels = { 1: '1주차', 2: '2주차', 3: '3주차', 4: '4주차', 5: '5주차' };
+    var html = '';
+    for (var w = 1; w <= 5; w++) {
+      var days = DAYS.filter(function (d) {
+        if (d.week !== w) return false;
+        if (state.filter === 'delivery') return d.delivery;
+        if (state.filter === 'excluded') return !d.delivery;
+        return true;
+      });
+      if (!days.length) continue;
+      var allWeek = DAYS.filter(function (d) { return d.week === w; });
+      var delCount = allWeek.filter(function (d) { return d.delivery; }).length;
+      var exCount = allWeek.length - delCount;
+      var first = weekLabels[w] + ' · ' + formatShort(allWeek[0].date) + (allWeek.length > 1 ? ' – ' + formatShort(allWeek[allWeek.length - 1].date) : '');
+      html += '<div class="week-block">' +
+        '<div class="week-head"><span class="week-title">' + first + '</span>' +
+        '<span class="week-sub">배송 ' + delCount + '일 · 제외 ' + exCount + '일</span></div>' +
+        days.map(function (d) { return dayCardHTML(d); }).join('') +
+        '</div>';
+    }
+    container.innerHTML = html || '<div class="empty-state">해당하는 날이 없어요.</div>';
+  }
+
+  function renderExcluded() {
+    var list = DAYS.filter(function (d) { return !d.delivery; });
+    document.getElementById('excludedList').innerHTML =
+      list.map(function (d) { return dayCardHTML(d, { memo: true }); }).join('');
+  }
+
+  function renderSearch() {
+    var q = state.query.trim();
+    var viewSearch = document.getElementById('view-search');
+    var searchHead = document.getElementById('searchHead');
+    var searchList = document.getElementById('searchList');
+    if (!q) {
+      viewSearch.hidden = true;
+      var v = document.getElementById('view-' + state.tab);
+      if (v) v.hidden = false;
+      return;
+    }
+    ['calendar', 'week', 'excluded'].forEach(function (t) {
+      document.getElementById('view-' + t).hidden = true;
+    });
+    viewSearch.hidden = false;
+    var hits = DAYS.filter(function (d) { return daySearchMatch(d, q); });
+    searchHead.innerHTML = '<span class="week-title">🔍 ‘' + esc(q) + '’ 검색 결과 · ' + hits.length + '일</span>' +
+      '<span class="week-sub">21일 전체에서 찾았어요</span>';
+    if (!hits.length) {
+      searchList.innerHTML = '<div class="empty-state">‘' + esc(q) + '’이(가) 들어간 메뉴가 없어요.<br>다른 검색어로 찾아보세요.</div>';
+    } else {
+      searchList.innerHTML = hits.map(function (d) { return dayCardHTML(d, { query: q }); }).join('');
+    }
+  }
+
+  function renderActiveList() {
+    if (state.query.trim()) { renderSearch(); return; }
+    if (state.tab === 'week') renderWeek();
+    if (state.tab === 'excluded') renderExcluded();
+  }
+
+  function renderTabs() {
+    var btns = document.querySelectorAll('.tab-btn');
+    Array.prototype.forEach.call(btns, function (b) {
+      var on = b.dataset.tab === state.tab;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+  }
+
+  function showView() {
+    var searching = !!state.query.trim();
+    ['calendar', 'week', 'excluded'].forEach(function (t) {
+      var el = document.getElementById('view-' + t);
+      el.hidden = searching || t !== state.tab;
+    });
+    document.getElementById('view-search').hidden = !searching;
+    if (searching) renderSearch();
+  }
+
+  /* ── Events ── */
+  document.addEventListener('click', function (e) {
+    var recv = e.target.closest('[data-action="toggle-received"]');
+    if (recv) {
+      var date = recv.dataset.date;
+      if (state.received[date]) delete state.received[date];
+      else state.received[date] = true;
+      saveObj(LS_RECV, state.received);
+      renderGrid();
+      renderDetail();
+      if (state.query.trim()) renderSearch();
+      else if (state.tab === 'week') renderWeek();
+      return;
+    }
+    var cell = e.target.closest('[data-select-day]');
+    if (cell) {
+      state.selected = cell.dataset.selectDay;
+      renderGrid();
+      renderDetail();
+      var det = document.getElementById('calDetail');
+      if (det && det.scrollIntoView) {
+        try { det.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (err) {}
+      }
+      return;
+    }
+    var tabBtn = e.target.closest('.tab-btn');
+    if (tabBtn) {
+      state.tab = tabBtn.dataset.tab;
+      state.query = '';
+      var si = document.getElementById('searchInput');
+      if (si) si.value = '';
+      document.getElementById('searchClear').classList.remove('show');
+      renderTabs();
+      showView();
+      if (state.tab === 'week') renderWeek();
+      if (state.tab === 'excluded') renderExcluded();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+    var fbtn = e.target.closest('.filter-btn');
+    if (fbtn) {
+      state.filter = fbtn.dataset.filter;
+      Array.prototype.forEach.call(document.querySelectorAll('.filter-btn'), function (b) {
+        b.classList.toggle('active', b === fbtn);
+      });
+      renderWeek();
+      return;
+    }
+  });
+
+  document.addEventListener('input', function (e) {
+    var t = e.target;
+    if (t && t.dataset && t.dataset.memo) {
+      var d = t.dataset.memo;
+      if (t.value.trim()) state.memo[d] = t.value;
+      else delete state.memo[d];
+      saveObj(LS_MEMO, state.memo);
+      return;
+    }
+    if (t && t.id === 'searchInput') {
+      state.query = t.value;
+      document.getElementById('searchClear').classList.toggle('show', !!t.value);
+      if (state.query.trim()) {
+        ['calendar', 'week', 'excluded'].forEach(function (k) { document.getElementById('view-' + k).hidden = true; });
+        renderSearch();
+      } else {
+        document.getElementById('view-search').hidden = true;
+        showView();
+      }
+    }
+  });
+
+  document.getElementById('searchClear').addEventListener('click', function () {
+    state.query = '';
+    var si = document.getElementById('searchInput');
+    si.value = '';
+    this.classList.remove('show');
+    showView();
+    si.focus();
+  });
+
+  /* ── Init ── */
+  renderFeature();
+  var f = computeFeature();
+  state.selected = (DAY_BY_DATE[f.today] && f.today.indexOf('2027-01-') === 0) ? f.today : f.target;
+  if (f.today === f.target) state.selected = f.today;
+  renderGrid();
+  renderDetail();
+  renderTabs();
+  renderWeek();
+  renderExcluded();
+})();
+</script>
+</body>
+</html>
