@@ -266,15 +266,22 @@
     border: none;
     background: transparent;
     color: var(--text-muted);
-    font-size: 0.82rem;
+    font-size: 0.8rem;
     font-weight: 700;
-    padding: 9px 4px;
+    padding: 8px 2px;
     border-radius: 10px;
     cursor: pointer;
     transition: all 0.15s ease;
     line-height: 1.25;
-    white-space: nowrap;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    min-height: 46px;
   }
+  .tab-btn .tab-ico { font-size: 0.95rem; line-height: 1.1; }
+  .tab-btn .tab-txt { white-space: nowrap; }
   .tab-btn.active {
     background: var(--surface);
     color: var(--mint-dark);
@@ -362,7 +369,7 @@
     overflow-wrap: anywhere;
     overflow: hidden;
     display: -webkit-box;
-    -webkit-line-clamp: 2;
+    -webkit-line-clamp: 3;
     -webkit-box-orient: vertical;
   }
   .cal-cell.excluded .cal-main { font-weight: 500; font-size: 0.64rem; }
@@ -583,7 +590,7 @@
     h1 { font-size: 1.36rem; }
     .cal-cell { min-height: 78px; padding: 5px 4px; }
     .cal-main { font-size: 0.62rem; }
-    .tab-btn { font-size: 0.76rem; }
+    .tab-btn { font-size: 0.74rem; }
   }
 </style>
 </head>
@@ -612,9 +619,9 @@
   </div>
 
   <nav class="tabs" role="tablist" aria-label="보기 전환">
-    <button class="tab-btn active" id="tab-calendar" type="button" role="tab" aria-selected="true" data-tab="calendar">📅 달력 보기</button>
-    <button class="tab-btn" id="tab-week" type="button" role="tab" aria-selected="false" data-tab="week">📋 주간 리스트</button>
-    <button class="tab-btn" id="tab-excluded" type="button" role="tab" aria-selected="false" data-tab="excluded">🍳 직접 챙기는 날</button>
+    <button class="tab-btn active" id="tab-calendar" type="button" role="tab" aria-selected="true" data-tab="calendar"><span class="tab-ico" aria-hidden="true">📅</span><span class="tab-txt">달력 보기</span></button>
+    <button class="tab-btn" id="tab-week" type="button" role="tab" aria-selected="false" data-tab="week"><span class="tab-ico" aria-hidden="true">📋</span><span class="tab-txt">주간 리스트</span></button>
+    <button class="tab-btn" id="tab-excluded" type="button" role="tab" aria-selected="false" data-tab="excluded"><span class="tab-ico" aria-hidden="true">🍳</span><span class="tab-txt">직접 챙기는 날</span></button>
   </nav>
 
   <main>
