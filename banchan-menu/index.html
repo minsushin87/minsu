@@ -25,6 +25,9 @@
     --gray-bg: #F0F2F1;
     --gray-text: #8A9690;
     --today: #E2643C;
+    --spicy: #C93B32;
+    --spicy-soft: #FDE8E5;
+    --spicy-border: #F0B5AE;
     --shadow: 0 4px 16px rgba(22, 60, 42, 0.06);
     --feat-grad: linear-gradient(135deg, #1F8A5C 0%, #2FA56B 100%);
   }
@@ -48,6 +51,9 @@
       --gray-bg: #1C2521;
       --gray-text: #8B9A92;
       --today: #FF8A5C;
+      --spicy: #FF8E82;
+      --spicy-soft: #3C211E;
+      --spicy-border: #6A3A34;
       --shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
       --feat-grad: linear-gradient(135deg, #145738 0%, #1E7E56 100%);
     }
@@ -112,6 +118,46 @@
     font-size: 0.75rem;
     color: var(--text-muted);
   }
+  .legend-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+    margin: -4px 0 12px;
+    font-size: 0.74rem;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+  .legend-item { display: inline-flex; align-items: center; gap: 4px; }
+  .legend-spicy { color: var(--spicy); font-weight: 800; }
+
+  /* ── Spice filter toggle ── */
+  .spice-bar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px 10px;
+    margin: -4px 0 12px;
+  }
+  .spice-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-muted);
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 7px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+  }
+  .spice-toggle.on {
+    background: var(--spicy-soft);
+    border-color: var(--spicy-border);
+    color: var(--spicy);
+  }
+  .spice-hint { font-size: 0.7rem; color: var(--text-muted); }
 
   /* ── Today / Next feature card ── */
   .feature {
@@ -172,6 +218,26 @@
     opacity: 0.75;
     min-width: 12px;
   }
+  .feat-menu .fm-name.spicy { color: #FFD8D3; }
+  .feat-menu.main .fm-name.spicy { color: var(--spicy); }
+  .feat-menu .tag-spicy { background: #FFE1DE; color: #B3312A; border-color: transparent; }
+  .feat-menu.main .tag-spicy { background: var(--spicy-soft); color: var(--spicy); border-color: var(--spicy-border); }
+  .feat-salad {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 8px;
+    margin: 10px 0 0;
+    padding: 7px 10px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.16);
+    font-size: 0.8rem;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+  .feat-salad .fs-label { font-weight: 800; }
+  .feat-salad .fs-price { font-size: 0.7rem; opacity: 0.82; font-weight: 500; }
+  .feat-hidden-note { margin: 7px 0 0; font-size: 0.72rem; opacity: 0.9; }
   .feat-menu.main {
     background: #FFFFFF;
     color: var(--mint-deep);
@@ -216,7 +282,10 @@
   }
   .tag-cond { background: var(--orange-soft); color: #C2681B; border-color: rgba(224, 123, 46, 0.35); }
   .tag-kit { background: var(--blue-soft); color: var(--blue); border-color: rgba(44, 102, 184, 0.3); }
+  .tag-spicy { background: var(--spicy-soft); color: var(--spicy); border-color: var(--spicy-border); }
   @media (prefers-color-scheme: dark) { .tag-cond { color: #F5B37A; } }
+  .ml-name.spicy { color: var(--spicy); }
+  .cal-spicy { font-size: 0.6rem; line-height: 1; }
 
   /* ── Search ── */
   .search-row { position: relative; margin-bottom: 10px; }
@@ -349,6 +418,7 @@
     justify-content: space-between;
     gap: 2px;
   }
+  .cal-date-wrap { display: inline-flex; align-items: center; gap: 2px; min-width: 0; }
   .cal-date { font-size: 0.76rem; font-weight: 800; letter-spacing: -0.01em; }
   .cal-check {
     width: 15px; height: 15px;
@@ -571,6 +641,24 @@
     margin-bottom: 6px;
   }
   .dc-orig-label { font-size: 0.68rem; font-weight: 700; color: var(--text-muted); margin: 4px 0 2px; letter-spacing: 0.03em; }
+  .salad-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px 7px;
+    margin: 9px 0 0;
+    padding: 6px 9px;
+    border-radius: 9px;
+    background: var(--surface-soft);
+    border: 1px dashed var(--border);
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.35;
+  }
+  .salad-line .sl-label { color: var(--mint-dark); font-weight: 800; white-space: nowrap; }
+  .salad-line .sl-price { font-size: 0.68rem; font-weight: 500; color: var(--text-muted); white-space: nowrap; }
+  .spice-hidden-note { margin: 7px 0 0; font-size: 0.7rem; font-weight: 600; color: var(--spicy); }
   .empty-state {
     text-align: center;
     color: var(--text-muted);
@@ -608,6 +696,16 @@
     <span class="pill pill-total">합계 182,000원</span>
   </div>
   <p class="change-note">🕐 주문 변경은 평일 기준 2일 전 13:00까지</p>
+
+  <div class="legend-row" aria-label="범례">
+    <span class="legend-item"><span class="legend-spicy">🌶️ 고추가루 포함 (빨간 글씨 메뉴)</span></span>
+    <span class="legend-item">🥗 샐러드 1팩 6,000원 별도</span>
+  </div>
+
+  <div class="spice-bar">
+    <button class="spice-toggle" id="noSpicyToggle" type="button" aria-pressed="false">🌶️ 안 매운 반찬만 보기</button>
+    <span class="spice-hint">켜면 고추가루 메뉴를 숨겨요</span>
+  </div>
 
   <section class="feature" id="featureCard" aria-live="polite"></section>
 
@@ -664,49 +762,50 @@
   'use strict';
 
   /* ── 2027년 1월 일출찬 반찬 데이터 (배송 14일 + 제외 7일 = 21일) ── */
+  var SALAD_PRICE = '1팩 6,000원 별도';
   var DAYS = [
-    { date: '2027-01-01', week: 1, delivery: true,
-      menus: ['물만두떡국', '순살닭찜', '미트볼조림', '감자크로켓', '무말랭이무침'] },
-    { date: '2027-01-04', week: 2, delivery: true,
-      menus: ['맑은버섯순두부탕', '제육김치볶음', '고기완자조림', '오이부추무침', '연근견과류조림'] },
-    { date: '2027-01-05', week: 2, delivery: true,
+    { date: '2027-01-01', week: 1, delivery: true, salad: '케이준&케이준D',
+      menus: ['물만두떡국', '순살닭찜', '미트볼조림', '감자크로켓', '무말랭이무침(고추가루)'] },
+    { date: '2027-01-04', week: 2, delivery: true, salad: '훈제닭가슴살&오리엔탈D',
+      menus: ['맑은버섯순두부탕', '제육김치볶음(고추가루)', '고기완자조림', '오이부추무침(고추가루)', '연근견과류조림'] },
+    { date: '2027-01-05', week: 2, delivery: true, salad: '후레쉬모짜치즈&오리엔탈D',
       menus: ['근대국', '순살닭강정', '비엔나케찹조림', '꽃맛살샐러드', '콘치즈'] },
-    { date: '2027-01-06', week: 2, delivery: false, reason: '메인 고기 없음',
-      menus: ['육개장', '생선까스&타르타르', '어묵굴소스볶음', '푸실리샐러드', '매콤콩나물무침'] },
-    { date: '2027-01-07', week: 2, delivery: true,
-      menus: ['버섯된장찌개', '훈제오리아채볶음', '깍두기김치볶음밥kit', '미니돈까스', '견과류콩조림'] },
-    { date: '2027-01-08', week: 2, delivery: true,
-      menus: ['매콤콩나물국', '소불고기(반조리)', '스파게티', '미역줄기볶음', '건새우마늘쫑볶음'] },
-    { date: '2027-01-11', week: 3, delivery: true,
-      menus: ['북어채국', '닭갈비(반조리)', '유니짜장', '만두카츠', '매콤진미채무침'] },
-    { date: '2027-01-12', week: 3, delivery: true,
-      menus: ['미역국', '제육고추장볶음(반조리)', '메추리알장조림', '도라지오이무침', '멸치크랜베리볶음'] },
-    { date: '2027-01-13', week: 3, delivery: false, reason: '저단가 구성',
-      menus: ['팽이버섯계란국', '돈까스', '참치김치볶음', '마카로니샐러드', '명엽채무침'] },
-    { date: '2027-01-14', week: 3, delivery: false, reason: '메인 고기 없음',
-      menus: ['배추국', '오징어볶음', '두부조림', '단호박샐러드', '양념깻잎지'] },
-    { date: '2027-01-15', week: 3, delivery: true,
-      menus: ['닭개장', '매콤제육떡찜', '비엔나케찹조림', '김치전병', '건파래볶음'] },
-    { date: '2027-01-18', week: 4, delivery: true,
+    { date: '2027-01-06', week: 2, delivery: false, reason: '메인 고기 없음', salad: '돈까스&오리엔탈D',
+      menus: ['육개장(고추가루)', '생선까스&타르타르', '어묵굴소스볶음', '푸실리샐러드', '매콤콩나물무침(고추가루)'] },
+    { date: '2027-01-07', week: 2, delivery: true, salad: '왕새우튀김&오리엔탈D',
+      menus: ['버섯된장찌개(고추가루)', '훈제오리야채볶음', '깍두기김치볶음밥kit(고추가루)', '미니돈까스', '견과류콩조림'] },
+    { date: '2027-01-08', week: 2, delivery: true, salad: '롤치즈베이컨&파인D',
+      menus: ['매콤콩나물국(고추가루)', '소불고기(반조리)', '스파게티', '미역줄기볶음', '건새우마늘쫑볶음'] },
+    { date: '2027-01-11', week: 3, delivery: true, salad: '그릴소시지&이탈리안D',
+      menus: ['북어채국', '닭갈비(반조리)(고추가루)', '유니짜장', '만두카츠', '매콤진미채무침(고추가루)'] },
+    { date: '2027-01-12', week: 3, delivery: true, salad: '새우볼&오리엔탈D',
+      menus: ['미역국', '제육고추장볶음(반조리)(고추가루)', '메추리알장조림', '도라지오이무침(고추가루)', '멸치크랜베리볶음'] },
+    { date: '2027-01-13', week: 3, delivery: false, reason: '저단가 구성', salad: '훈제오리&오리엔탈D',
+      menus: ['팽이버섯계란국', '돈까스', '참치김치볶음(고추가루)', '마카로니샐러드', '명엽채무침'] },
+    { date: '2027-01-14', week: 3, delivery: false, reason: '메인 고기 없음', salad: '크레미&애플D',
+      menus: ['배추국', '오징어볶음(고추가루)', '두부조림(고추가루)', '단호박샐러드', '양념깻잎지(고추가루)'] },
+    { date: '2027-01-15', week: 3, delivery: true, salad: '포크볼&오리엔탈D',
+      menus: ['닭개장(고추가루)', '매콤제육떡찜(고추가루)', '비엔나케찹조림', '김치전병(고추가루)', '건파래볶음'] },
+    { date: '2027-01-18', week: 4, delivery: true, salad: '고구마무스&요거트D',
       menus: ['들깨미역국', '제육불고기(반조리)', '고기경단케찹조림', '건새우무나물', '우엉조림'] },
-    { date: '2027-01-19', week: 4, delivery: true,
-      menus: ['부대찌개', '순살닭볶음탕', '볼어묵볶음', '고사리나물', '무말랭이무침'] },
-    { date: '2027-01-20', week: 4, delivery: true,
-      menus: ['얼갈이국', '치즈함박스테이크', '마파두부', '스팸김치볶음', '무생채'] },
-    { date: '2027-01-21', week: 4, delivery: true,
-      menus: ['소고기무국', '제육고추장볶음(반조리)', '잡채어묵강정', '올방개묵&소스', '고추장멸치볶음'] },
-    { date: '2027-01-22', week: 4, delivery: false, reason: '가공육·밑반찬 위주',
-      menus: ['제육김치찌개', '카레소스', '치킨너겟', '멕시칸크레미샐러드', '매콤고추지무침'] },
-    { date: '2027-01-25', week: 5, delivery: false, reason: '저단가 구성',
-      menus: ['된장찌개', '멘치까스', '계란조림', '스틱두부강정', '오이부추무침'] },
-    { date: '2027-01-26', week: 5, delivery: false, reason: '기성품 위주',
-      menus: ['어묵국', '모짜치즈함박', '참치김치볶음', '파래김구이', '아귀채무침'] },
-    { date: '2027-01-27', week: 5, delivery: true,
-      menus: ['미역국', '소불고기(반조리)', '두부매콤조림', '맛살감자샐러드', '모닝빵&딸기잼'] },
-    { date: '2027-01-28', week: 5, delivery: true,
-      menus: ['매콤순두부찌개', '치킨까스', '후랑크그린빈스볶음', '마늘쫑무침', '멸치크랜베리볶음'] },
-    { date: '2027-01-29', week: 5, delivery: false, reason: '튀김+소스 위주',
-      menus: ['시금치국', '새우까스&타르타르', '짜장소스', '맛살버섯죽순볶음', '씨앗오징어젓갈'] }
+    { date: '2027-01-19', week: 4, delivery: true, salad: '소불고기&오리엔탈D',
+      menus: ['부대찌개(고추가루)', '순살닭볶음탕(고추가루)', '볼어묵볶음', '고사리나물', '무말랭이무침(고추가루)'] },
+    { date: '2027-01-20', week: 4, delivery: true, salad: '팝콘치킨&케이준D',
+      menus: ['얼갈이국', '치즈함박스테이크', '마파두부(고추가루)', '스팸김치볶음(고추가루)', '무생채(고추가루)'] },
+    { date: '2027-01-21', week: 4, delivery: true, salad: '리코타치즈&발사믹D',
+      menus: ['소고기무국', '제육고추장볶음(반조리)(고추가루)', '잡채어묵강정', '올방개묵&소스', '고추장멸치볶음(고추가루)'] },
+    { date: '2027-01-22', week: 4, delivery: false, reason: '가공육·밑반찬 위주', salad: '참치감자&오리엔탈D',
+      menus: ['제육김치찌개(고추가루)', '카레소스', '치킨너겟', '멕시칸크레미샐러드', '매콤고추지무침(고추가루)'] },
+    { date: '2027-01-25', week: 5, delivery: false, reason: '저단가 구성', salad: '후레쉬모짜치즈&오리엔탈D',
+      menus: ['된장찌개', '멘치까스', '계란조림', '스틱두부강정', '오이부추무침(고추가루)'] },
+    { date: '2027-01-26', week: 5, delivery: false, reason: '기성품 위주', salad: '케이준&케이준D',
+      menus: ['어묵국', '모짜치즈함박', '참치김치볶음(고추가루)', '파래김구이', '아귀채무침'] },
+    { date: '2027-01-27', week: 5, delivery: true, salad: '왕새우튀김&오리엔탈D',
+      menus: ['미역국', '소불고기(반조리)', '두부매콤조림(고추가루)', '맛살감자샐러드', '모닝빵&딸기잼'] },
+    { date: '2027-01-28', week: 5, delivery: true, salad: '단호박&블루베리D',
+      menus: ['매콤순두부찌개(고추가루)', '치킨까스', '후랑크그린빈스볶음', '마늘쫑무침(고추가루)', '멸치크랜베리볶음'] },
+    { date: '2027-01-29', week: 5, delivery: false, reason: '튀김+소스 위주', salad: '가라아게&오리엔탈D',
+      menus: ['시금치국', '새우까스&타르타르', '짜장소스', '맛살버섯죽순볶음', '씨앗오징어젓갈(고추가루)'] }
   ];
 
   var WD_KR = ['일', '월', '화', '수', '목', '금', '토'];
@@ -730,6 +829,7 @@
     filter: 'all',
     selected: null,
     query: '',
+    noSpicy: false,
     received: loadObj(LS_RECV),
     memo: loadObj(LS_MEMO)
   };
@@ -751,7 +851,11 @@
     });
   }
   function parseMenu(raw) {
-    var name = raw, tags = [];
+    var name = raw, tags = [], spicy = false;
+    if (name.indexOf('(고추가루)') !== -1) {
+      spicy = true;
+      name = name.replace('(고추가루)', '').trim();
+    }
     if (name.indexOf('(반조리)') !== -1) {
       tags.push({ label: '반조리', cls: 'tag-cond' });
       name = name.replace('(반조리)', '').trim();
@@ -760,7 +864,30 @@
       tags.push({ label: '키트', cls: 'tag-kit' });
       name = name.replace(/kit$/i, '').trim();
     }
-    return { raw: raw, name: name, tags: tags };
+    if (spicy) tags.push({ label: '🌶️ 고추가루', cls: 'tag-spicy' });
+    return { raw: raw, name: name, tags: tags, spicy: spicy };
+  }
+  function menuItems(day) {
+    return day.menus.map(function (raw, i) { return { raw: raw, m: parseMenu(raw), i: i }; });
+  }
+  function visibleItems(day) {
+    var items = menuItems(day);
+    if (!state.noSpicy) return { items: items, hidden: 0 };
+    var shown = items.filter(function (it) { return !it.m.spicy; });
+    return { items: shown, hidden: items.length - shown.length };
+  }
+  function hiddenNote(n) {
+    return n > 0 ? '<p class="spice-hidden-note">🌶️ 고추가루 메뉴 ' + n + '개 숨김</p>' : '';
+  }
+  function saladHTML(day) {
+    if (!day || !day.salad) return '';
+    return '<div class="salad-line"><span class="sl-label">🥗 샐러드</span><span>' + esc(day.salad) + '</span>' +
+      '<span class="sl-price">· ' + esc(SALAD_PRICE) + '</span></div>';
+  }
+  function featSaladHTML(day) {
+    if (!day || !day.salad) return '';
+    return '<p class="feat-salad"><span class="fs-label">🥗 샐러드</span><span>' + esc(day.salad) + '</span>' +
+      '<span class="fs-price">· ' + esc(SALAD_PRICE) + '</span></p>';
   }
   function weekdayOf(dateStr) {
     var p = dateStr.split('-').map(Number);
@@ -854,13 +981,14 @@
     var eb = { today: '오늘의 반찬', next: '다음 반찬', last: '마지막 배송 반찬' }[f.kind];
     var ddayText = f.kind === 'today' ? '오늘 · D-DAY' : (f.kind === 'next' ? 'D-' + f.diff : '종료');
 
-    var menusHTML = day.menus.map(function (raw, i) {
-      var m = parseMenu(raw);
-      return '<div class="feat-menu' + (i === 1 ? ' main' : '') + '">' +
-        '<span class="fm-idx">' + (i + 1) + '</span>' +
-        '<span>' + esc(m.name) + '</span>' +
+    var vis = visibleItems(day);
+    var menusHTML = vis.items.map(function (it, pos) {
+      var m = it.m;
+      return '<div class="feat-menu' + (it.i === 1 ? ' main' : '') + '">' +
+        '<span class="fm-idx">' + (pos + 1) + '</span>' +
+        '<span class="fm-name' + (m.spicy ? ' spicy' : '') + '">' + esc(m.name) + '</span>' +
         (m.tags.length ? tagHTML(m.tags) : '') +
-        (i === 1 ? ' <span class="main-chip">메인</span>' : '') +
+        (it.i === 1 ? ' <span class="main-chip">메인</span>' : '') +
         '</div>';
     }).join('');
 
@@ -887,6 +1015,8 @@
       '</div>' +
       '<div class="feat-date">' + esc(formatDate(f.target)) + '</div>' +
       '<div class="feat-menus">' + menusHTML + '</div>' +
+      featSaladHTML(day) +
+      (vis.hidden ? '<p class="feat-hidden-note">🌶️ 고추가루 메뉴 ' + vis.hidden + '개는 숨겼어요</p>' : '') +
       '<p class="feat-sub">' + esc(sub) + '</p>';
   }
 
@@ -923,9 +1053,18 @@
       var cls = ['cal-cell', day.delivery ? 'delivery' : 'excluded'];
       if (c.date === today) cls.push('today');
       if (c.date === state.selected) cls.push('selected');
-      var mainName = parseMenu(day.menus[1]).name;
+      var items = menuItems(day);
+      var mainPick = items[1].m;
+      if (state.noSpicy && mainPick.spicy) {
+        for (var mi = 0; mi < items.length; mi++) {
+          if (!items[mi].m.spicy) { mainPick = items[mi].m; break; }
+        }
+      }
+      var mainName = mainPick.name;
+      var hasSpicy = items.some(function (it) { return it.m.spicy; });
       var isRecv = !!state.received[c.date];
-      var inner = '<span class="cal-top"><span class="cal-date">' + c.day + '일</span>' +
+      var inner = '<span class="cal-top"><span class="cal-date-wrap"><span class="cal-date">' + c.day + '일</span>' +
+        (hasSpicy ? '<span class="cal-spicy" aria-hidden="true">🌶️</span>' : '') + '</span>' +
         (isRecv && day.delivery ? '<span class="cal-check">✓</span>' : '') + '</span>';
       if (day.delivery) {
         inner += '<span class="cal-main">' + esc(mainName) + '</span><span class="cal-foot">배송</span>';
@@ -956,11 +1095,12 @@
       meta.push('제외일 · 직접 챙기는 날');
       if (diff === 0) meta.push('오늘');
     }
-    var menusHTML = day.menus.map(function (raw, i) {
-      var m = parseMenu(raw);
-      var cls = i === 1 ? ' class="main"' : '';
-      return '<li' + cls + '><span class="ml-dot"></span><span class="ml-name">' + esc(m.name) + tagHTML(m.tags) +
-        (i === 1 ? ' <span class="main-chip">메인</span>' : '') + '</span></li>';
+    var vis = visibleItems(day);
+    var menusHTML = vis.items.map(function (it) {
+      var m = it.m;
+      var cls = it.i === 1 ? ' class="main"' : '';
+      return '<li' + cls + '><span class="ml-dot"></span><span class="ml-name' + (m.spicy ? ' spicy' : '') + '">' + esc(m.name) + tagHTML(m.tags) +
+        (it.i === 1 ? ' <span class="main-chip">메인</span>' : '') + '</span></li>';
     }).join('');
 
     var html = '<div class="detail-head">' +
@@ -973,21 +1113,25 @@
 
     if (day.delivery) {
       html += '<ul class="menu-list">' + menusHTML + '</ul>' +
+        hiddenNote(vis.hidden) +
         '<div class="dc-foot">' +
           '<button type="button" class="recv-btn' + (state.received[date] ? ' on' : '') + '" data-action="toggle-received" data-date="' + date + '">' +
             (state.received[date] ? '✓ 수령 완료' : '수령 완료 체크') +
           '</button>' +
           '<span class="tiny-note">이 기기에만 저장</span>' +
-        '</div>';
+        '</div>' +
+        saladHTML(day);
     } else {
       html += '<div class="reason-line">제외 사유 · ' + esc(day.reason) + '</div>' +
         '<div class="section-label">원래 받았을 메뉴 (제외일)</div>' +
         '<ul class="menu-list muted">' + menusHTML + '</ul>' +
+        hiddenNote(vis.hidden) +
         '<div class="memo-box">' +
           '<label class="memo-label" for="memoCal">🍳 저녁 한 줄 메모 · 직접 챙기는 날</label>' +
           '<input class="memo-input" id="memoCal" type="text" data-memo="' + date + '" placeholder="예: 김치찌개 끓이기 + 계란말이" value="' + esc(state.memo[date] || '') + '">' +
           '<div class="tiny-note" style="margin-top:5px">이 기기에만 저장</div>' +
-        '</div>';
+        '</div>' +
+        saladHTML(day);
     }
     el.innerHTML = html;
   }
@@ -998,13 +1142,14 @@
     var q = opts.query || '';
     var date = day.date;
     var isRecv = !!state.received[date];
-    var menusHTML = day.menus.map(function (raw, i) {
-      var m = parseMenu(raw);
-      var cls = i === 1 ? ' class="main"' : '';
-      var matched = q && menuMatches(raw, q);
+    var vis = visibleItems(day);
+    var menusHTML = vis.items.map(function (it) {
+      var m = it.m;
+      var cls = it.i === 1 ? ' class="main"' : '';
+      var matched = q && menuMatches(it.raw, q);
       return '<li' + cls + (q && !matched ? ' style="opacity:.55"' : '') + '>' +
-        '<span class="ml-dot"></span><span class="ml-name">' + highlight(m.name, q) + tagHTML(m.tags) +
-        (i === 1 ? ' <span class="main-chip">메인</span>' : '') + '</span></li>';
+        '<span class="ml-dot"></span><span class="ml-name' + (m.spicy ? ' spicy' : '') + '">' + highlight(m.name, q) + tagHTML(m.tags) +
+        (it.i === 1 ? ' <span class="main-chip">메인</span>' : '') + '</span></li>';
     }).join('');
 
     var html = '<article class="day-card' + (day.delivery ? '' : ' excluded') + '" data-date="' + date + '">' +
@@ -1021,7 +1166,7 @@
       html += '<div class="dc-reason">제외 사유 · ' + esc(day.reason) + ' · <strong>직접 챙기는 날</strong></div>' +
         '<div class="dc-orig-label">원래 메뉴</div>';
     }
-    html += '<ul class="menu-list' + (day.delivery ? '' : ' muted') + '">' + menusHTML + '</ul>';
+    html += '<ul class="menu-list' + (day.delivery ? '' : ' muted') + '">' + menusHTML + '</ul>' + hiddenNote(vis.hidden);
 
     if (day.delivery) {
       html += '<div class="dc-foot">' +
@@ -1036,6 +1181,7 @@
         '<input class="memo-input" id="memo-' + date + '" type="text" data-memo="' + date + '" placeholder="예: 저녁은 김치찌개 + 계란말이" value="' + esc(state.memo[date] || '') + '">' +
       '</div>';
     }
+    html += saladHTML(day);
     html += '</article>';
     return html;
   }
@@ -1121,8 +1267,31 @@
     if (searching) renderSearch();
   }
 
+  function renderSpiceToggle() {
+    var b = document.getElementById('noSpicyToggle');
+    if (b) {
+      b.classList.toggle('on', state.noSpicy);
+      b.setAttribute('aria-pressed', state.noSpicy ? 'true' : 'false');
+      b.textContent = state.noSpicy ? '안 매운 반찬만 보는 중' : '🌶️ 안 매운 반찬만 보기';
+    }
+    var hint = document.querySelector('.spice-hint');
+    if (hint) hint.textContent = state.noSpicy ? '고추가루 메뉴를 숨겼어요 · 다시 누르면 전체' : '켜면 고추가루 메뉴를 숨겨요';
+  }
+
   /* ── Events ── */
   document.addEventListener('click', function (e) {
+    var spiceBtn = e.target.closest('#noSpicyToggle');
+    if (spiceBtn) {
+      state.noSpicy = !state.noSpicy;
+      renderSpiceToggle();
+      renderFeature();
+      renderGrid();
+      renderDetail();
+      if (state.query.trim()) renderSearch();
+      else if (state.tab === 'week') renderWeek();
+      else if (state.tab === 'excluded') renderExcluded();
+      return;
+    }
     var recv = e.target.closest('[data-action="toggle-received"]');
     if (recv) {
       var date = recv.dataset.date;
@@ -1203,6 +1372,7 @@
   });
 
   /* ── Init ── */
+  renderSpiceToggle();
   renderFeature();
   var f = computeFeature();
   state.selected = (DAY_BY_DATE[f.today] && f.today.indexOf('2027-01-') === 0) ? f.today : f.target;
